@@ -9,7 +9,7 @@ Auto-generated deterministic index of all tracked source, formal proof, dataset,
 - [.github](#github) (5 files)
 - [blueprint](#blueprint) (1 files)
 - [data](#data) (15 files)
-- [dist](#dist) (4 files)
+- [dist](#dist) (6 files)
 - [docs](#docs) (23 files)
 - [engines](#engines) (10 files)
 - [examples](#examples) (1 files)
@@ -104,6 +104,8 @@ Auto-generated deterministic index of all tracked source, formal proof, dataset,
 | `dist/AXIOMS.txt` | 3,968 | 42 |
 | `dist/Donahue_2026_fuglede_spectral_tiling_frontier.pdf` | 348,594 | binary |
 | `dist/arxiv_submission.tar.gz` | 142,361 | binary |
+| `dist/repo_audit.json` | 21,396 | 831 |
+| `dist/repo_audit.md` | 6,558 | 80 |
 | `dist/six_kernel_report.json` | 7,124 | 217 |
 
 ## docs
@@ -225,4 +227,4 @@ Auto-generated deterministic index of all tracked source, formal proof, dataset,
 
 | Path | Bytes | Lines |
 |---|---:|---:|
-| `tests/test_fuglede_frontier_suite.py` | 17,531 | 410 |
+| `tests/test_fuglede_frontier_suite.py` | 18,394 | 425 |
