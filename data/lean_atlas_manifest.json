@@ -1,0 +1,11 @@
+{
+  "tile_spectral_pairs": 7008,
+  "tile_spec_theorems": 14016,
+  "nontile_refutations": 6248,
+  "reason_counts": {
+    "non_dvd": 4906,
+    "small_zset": 1274,
+    "no_clique": 68
+  },
+  "atlas_atomic_total": 20264
+}

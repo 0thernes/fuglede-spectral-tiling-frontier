@@ -1,0 +1,11 @@
+name: Bug or Verification Failure
+description: Report a failing test, build issue, or discrepancy in any engine or script.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description and reproduction command
+      placeholder: Paste exact command, OS, toolchain versions, and output.
+    validations:
+      required: true

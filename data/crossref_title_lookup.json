@@ -1,0 +1,415 @@
+{
+  "coven1999": [
+    {
+      "doi": "10.1006/jabr.1998.7628",
+      "title": "Tiling the Integers with Translates of One Finite Set",
+      "year": 1999,
+      "authors": [
+        "Coven, Ethan M.",
+        "Meyerowitz, Aaron"
+      ],
+      "journal": "Journal of Algebra",
+      "volume": "212",
+      "pages": "161-174"
+    },
+    {
+      "doi": "10.1007/bf02764069",
+      "title": "The symbolic dynamics of tiling the integers",
+      "year": 2002,
+      "authors": [
+        "Coven, Ethan M.",
+        "Geller, William",
+        "Silberger, Sylvia",
+        "Thurston, William"
+      ],
+      "journal": "Israel Journal of Mathematics",
+      "volume": "130",
+      "pages": "21-27"
+    }
+  ],
+  "kolountzakis2006tiles": [
+    {
+      "doi": "10.1515/forum.2006.026",
+      "title": "Tiles with no spectra",
+      "year": 2006,
+      "authors": [
+        "Kolountzakis, Mihail N",
+        "Matolcsi, M\u00e1t\u00e9"
+      ],
+      "journal": "Forum Mathematicum",
+      "volume": "18",
+      "pages": ""
+    },
+    {
+      "doi": "10.1090/s0002-9939-2014-12310-0",
+      "title": "Multiple lattice tiles and Riesz bases of exponentials",
+      "year": 2014,
+      "authors": [
+        "Kolountzakis, Mihail N."
+      ],
+      "journal": "Proceedings of the American Mathematical Society",
+      "volume": "143",
+      "pages": "741-747"
+    }
+  ],
+  "kolountzakis2006hadamard": [
+    {
+      "doi": "10.19086/da.2071",
+      "title": "Fuglede's conjecture on cyclic groups of order pnq",
+      "year": 2018,
+      "authors": [
+        "Malikiosis, Romanos Diogenes",
+        "Kolountzakis, Mihail N."
+      ],
+      "journal": "Discrete Analysis",
+      "volume": "",
+      "pages": ""
+    },
+    {
+      "doi": "10.4064/sm160-3-6",
+      "title": "Tiling and spectral properties of near-cubic domains",
+      "year": 2004,
+      "authors": [
+        "Kolountzakis, Mihail N.",
+        "\u0141aba, Izabella"
+      ],
+      "journal": "Studia Mathematica",
+      "volume": "160",
+      "pages": "287-299"
+    }
+  ],
+  "farkas2006": [
+    {
+      "doi": "10.1007/s00041-005-5069-7",
+      "title": "On Fuglede's Conjecture and the Existence of Universal Spectra",
+      "year": 2006,
+      "authors": [
+        "Farkas, Balint",
+        "Matolcsi, Mate",
+        "Mora, Peter"
+      ],
+      "journal": "Journal of Fourier Analysis and Applications",
+      "volume": "12",
+      "pages": "483-494"
+    },
+    {
+      "doi": "10.1007/978-3-031-96506-7_17",
+      "title": "Sarnak\u2019s Conjecture",
+      "year": 2025,
+      "authors": [
+        "Eisner, Tanja",
+        "Farkas, B\u00e1lint"
+      ],
+      "journal": "Birkh\u00e4user Advanced Texts Basler Lehrb\u00fccher",
+      "volume": "",
+      "pages": "483-503"
+    }
+  ],
+  "laba2002": [
+    {
+      "doi": "10.1515/9781400861552",
+      "title": "The Roots of Solidarity",
+      "year": 1991,
+      "authors": [
+        "Laba, Roman"
+      ],
+      "journal": "",
+      "volume": "",
+      "pages": ""
+    },
+    {
+      "doi": "10.2307/2074977",
+      "title": "The Roots of Solidarity: A Political Sociology of Poland's Working-Class Democratization.",
+      "year": 1993,
+      "authors": [
+        "Ost, David",
+        "Laba, Roman"
+      ],
+      "journal": "Contemporary Sociology",
+      "volume": "22",
+      "pages": "44"
+    }
+  ],
+  "sands1962": [
+    {
+      "doi": "10.1007/bf02033634",
+      "title": "On the factorisation of finite abelian groups. II",
+      "year": 1962,
+      "authors": [
+        "Sands, A. D."
+      ],
+      "journal": "Acta Mathematica Academiae Scientiarum Hungaricae",
+      "volume": "13",
+      "pages": "153-169"
+    },
+    {
+      "doi": "10.1007/bf02025232",
+      "title": "On the factorisation of finite abelian groups",
+      "year": 1957,
+      "authors": [
+        "Sands, Arthur D."
+      ],
+      "journal": "Acta Mathematica Academiae Scientiarum Hungaricae",
+      "volume": "8",
+      "pages": "65-86"
+    }
+  ],
+  "lev2022": [
+    {
+      "doi": "10.4310/acta.2022.v228.n2.a3",
+      "title": "The Fuglede conjecture for convex domains is true in all dimensions",
+      "year": 2022,
+      "authors": [
+        "Lev, Nir",
+        "Matolcsi, M\u00e1t\u00e9"
+      ],
+      "journal": "Acta Mathematica",
+      "volume": "228",
+      "pages": "385-420"
+    },
+    {
+      "doi": "10.1007/s11854-020-0092-9",
+      "title": "Spectrality of product domains and Fuglede\u2019s conjecture for convex polytopes",
+      "year": 2020,
+      "authors": [
+        "Greenfeld, Rachel",
+        "Lev, Nir"
+      ],
+      "journal": "Journal d'Analyse Math\u00e9matique",
+      "volume": "140",
+      "pages": "409-441"
+    }
+  ],
+  "kiss2021pqrs": [
+    {
+      "doi": "10.1007/s00041-022-09972-0",
+      "title": "Fuglede\u2019s Conjecture Holds for Cyclic Groups of Order pqrs",
+      "year": 2022,
+      "authors": [
+        "Kiss, Gergely",
+        "Malikiosis, Romanos Diogenes",
+        "Somlai, G\u00e1bor",
+        "Vizer, M\u00e1t\u00e9"
+      ],
+      "journal": "Journal of Fourier Analysis and Applications",
+      "volume": "28",
+      "pages": ""
+    },
+    {
+      "doi": "10.1090/proc/15541",
+      "title": "Fuglede\u2019s conjecture holds on \u2124_{\ud835\udd61}\u00b2\u00d7\u2124_{\ud835\udd62}",
+      "year": 2021,
+      "authors": [
+        "Kiss, Gergely",
+        "Somlai, G\u00e1bor"
+      ],
+      "journal": "Proceedings of the American Mathematical Society",
+      "volume": "149",
+      "pages": "4181-4188"
+    }
+  ],
+  "laba2022cm": [
+    {
+      "doi": "10.15804/cpls.2023407",
+      "title": "Financial and Legal Responsibility of Local Government Bodies in Today\u2019s Conditions",
+      "year": 2023,
+      "authors": [
+        "Laba, Aliona"
+      ],
+      "journal": "Copernicus Political and Legal Studies",
+      "volume": "Vol. 2 (2023)",
+      "pages": "70-75"
+    },
+    {
+      "doi": "10.32782/2663-5666.2023.3.10",
+      "title": "FINANCIAL AND LEGAL RESPONSIBILITY OF LOCAL GOVERNMENT BODIES IN TODAY\u2019S CONDITIONS",
+      "year": 2023,
+      "authors": [
+        "Laba, A.Yu."
+      ],
+      "journal": "Private and public law",
+      "volume": "",
+      "pages": "56-60"
+    }
+  ],
+  "malikiosis2017": [
+    {
+      "doi": "10.19086/da.2071",
+      "title": "Fuglede's conjecture on cyclic groups of order pnq",
+      "year": 2018,
+      "authors": [
+        "Malikiosis, Romanos Diogenes",
+        "Kolountzakis, Mihail N."
+      ],
+      "journal": "Discrete Analysis",
+      "volume": "",
+      "pages": ""
+    },
+    {
+      "doi": "10.1007/s00041-022-09972-0",
+      "title": "Fuglede\u2019s Conjecture Holds for Cyclic Groups of Order pqrs",
+      "year": 2022,
+      "authors": [
+        "Kiss, Gergely",
+        "Malikiosis, Romanos Diogenes",
+        "Somlai, G\u00e1bor",
+        "Vizer, M\u00e1t\u00e9"
+      ],
+      "journal": "Journal of Fourier Analysis and Applications",
+      "volume": "28",
+      "pages": ""
+    }
+  ],
+  "kiss2025functional": [
+    {
+      "doi": "10.1007/s00010-026-01269-7",
+      "title": "A Counterexample to Matkowski\u2019s Conjecture for Quasi Graph-Additive Functions",
+      "year": 2026,
+      "authors": [
+        "Kiss, Tibor"
+      ],
+      "journal": "Aequationes mathematicae",
+      "volume": "100",
+      "pages": ""
+    },
+    {
+      "doi": "10.1163/156852511x585080",
+      "title": "A Conjecture on Donatus\u2019 Note on Terence, Phormio 74",
+      "year": 2012,
+      "authors": [
+        "Kiss, D\u00e1niel"
+      ],
+      "journal": "Mnemosyne",
+      "volume": "65",
+      "pages": "750-752"
+    }
+  ],
+  "hajos1950": [
+    {
+      "doi": "10.1016/s0370-4688(63)80008-3",
+      "title": "La pollinose en hongrie",
+      "year": 1963,
+      "authors": [
+        "HAJOS, M"
+      ],
+      "journal": "Revue Francaise d&amp;'apos;Allergie",
+      "volume": "3",
+      "pages": "232-235"
+    },
+    {
+      "doi": "10.1007/978-3-642-65175-5_10",
+      "title": "Sinnespsychologische Untersuchungen zur Invarianzbildung im visuellen System des Menschen",
+      "year": 1971,
+      "authors": [
+        "Hajos, A."
+      ],
+      "journal": "Zeichenerkennung durch biologische und technische Systeme / Pattern Recognition in Biological and Technical Systems",
+      "volume": "",
+      "pages": "97-113"
+    }
+  ],
+  "matolcsi2005": [
+    {
+      "doi": "10.1090/s0002-9939-05-07874-3",
+      "title": "Fuglede\u2019s conjecture fails in dimension 4",
+      "year": 2005,
+      "authors": [
+        "Matolcsi, M\u00e1t\u00e9"
+      ],
+      "journal": "Proceedings of the American Mathematical Society",
+      "volume": "133",
+      "pages": "3021-3026"
+    },
+    {
+      "doi": "10.4310/acta.2022.v228.n2.a3",
+      "title": "The Fuglede conjecture for convex domains is true in all dimensions",
+      "year": 2022,
+      "authors": [
+        "Lev, Nir",
+        "Matolcsi, M\u00e1t\u00e9"
+      ],
+      "journal": "Acta Mathematica",
+      "volume": "228",
+      "pages": "385-420"
+    }
+  ],
+  "kolountzakis2006dim3": [
+    {
+      "doi": "10.19086/da.2071",
+      "title": "Fuglede's conjecture on cyclic groups of order pnq",
+      "year": 2018,
+      "authors": [
+        "Malikiosis, Romanos Diogenes",
+        "Kolountzakis, Mihail N."
+      ],
+      "journal": "Discrete Analysis",
+      "volume": "",
+      "pages": ""
+    },
+    {
+      "doi": "10.1007/s10476-025-00124-2",
+      "title": "Selected gems from the mathematics of Bent Fuglede - a centenary tribute",
+      "year": 2025,
+      "authors": [
+        "Berg, C.",
+        "B\u00f6r\u00f6czky, K.",
+        "El Kadiri, M.",
+        "Kolountzakis, M.",
+        "Zorii, N."
+      ],
+      "journal": "Analysis Mathematica",
+      "volume": "51",
+      "pages": "1117-1154"
+    }
+  ],
+  "farkas2006dim3": [
+    {
+      "doi": "10.7146/math.scand.a-14982",
+      "title": "Tiles with no spectra in dimension 4",
+      "year": 2006,
+      "authors": [
+        "Farkas, B\u00e1lint",
+        "Szil\u00e1rd Gy., R\u00e9v\u00e9sz"
+      ],
+      "journal": "MATHEMATICA SCANDINAVICA",
+      "volume": "98",
+      "pages": "44"
+    },
+    {
+      "doi": "10.1556/aant.53.2013.1.6",
+      "title": "Roman stamped tiles from Dunaszekcs\u0151",
+      "year": 2013,
+      "authors": [
+        "Farkas, Istv\u00e1n"
+      ],
+      "journal": "Acta Antiqua Academiae Scientiarum Hungaricae",
+      "volume": "53",
+      "pages": "73-100"
+    }
+  ],
+  "haagerup1997": [
+    {
+      "doi": "10.1142/9789814449243_0003",
+      "title": "APPLICATIONS OF RANDOM MATRICES TO OPERATOR ALGEBRA THEORY",
+      "year": 2013,
+      "authors": [
+        "HAAGERUP, U."
+      ],
+      "journal": "XVIIth International Congress on Mathematical Physics",
+      "volume": "",
+      "pages": "67-67"
+    },
+    {
+      "doi": "10.1016/s0723-0869(03)80036-1",
+      "title": "Random matrices with complex Gaussian entries",
+      "year": 2003,
+      "authors": [
+        "Haagerup, Uffe",
+        "Thorbj\u00f8rnsen, Steen"
+      ],
+      "journal": "Expositiones Mathematicae",
+      "volume": "21",
+      "pages": "293-337"
+    }
+  ]
+}

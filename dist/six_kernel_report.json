@@ -1,0 +1,217 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "static_scan": {
+    "lean_file_count": 26,
+    "total_lean_lines": 22257,
+    "max_lines_per_file": 1762,
+    "max_lines_file": "FugledeAtlas/Atlas/TileSpec_01.lean",
+    "palomar_10k_line_cap_ok": true,
+    "challenge_lines": 72,
+    "challenge_bytes": 4101,
+    "palomar_challenge_cap_ok": true,
+    "total_verified_theorems": 20392,
+    "forbidden_token_violations": [],
+    "theorem_counts": {
+      "Challenge.lean": 0,
+      "FugledeAtlas/AdversarialTests.lean": 6,
+      "FugledeAtlas/Atlas/CliqueCheck.lean": 0,
+      "FugledeAtlas/Atlas/GroupTables.lean": 26,
+      "FugledeAtlas/Atlas/NonTile_01.lean": 1562,
+      "FugledeAtlas/Atlas/NonTile_02.lean": 1562,
+      "FugledeAtlas/Atlas/NonTile_03.lean": 1562,
+      "FugledeAtlas/Atlas/NonTile_04.lean": 1562,
+      "FugledeAtlas/Atlas/Summary.lean": 1,
+      "FugledeAtlas/Atlas/TileSpec_01.lean": 1752,
+      "FugledeAtlas/Atlas/TileSpec_02.lean": 1752,
+      "FugledeAtlas/Atlas/TileSpec_03.lean": 1752,
+      "FugledeAtlas/Atlas/TileSpec_04.lean": 1752,
+      "FugledeAtlas/Atlas/TileSpec_05.lean": 1752,
+      "FugledeAtlas/Atlas/TileSpec_06.lean": 1752,
+      "FugledeAtlas/Atlas/TileSpec_07.lean": 1752,
+      "FugledeAtlas/Atlas/TileSpec_08.lean": 1752,
+      "FugledeAtlas/Core/AbelianGroup.lean": 0,
+      "FugledeAtlas/NonVacuity.lean": 6,
+      "FugledeAtlas/Theorems/StructuralTheorems.lean": 36,
+      "FugledeAtlas/Witnesses/FunctionalT2_M144.lean": 22,
+      "FugledeAtlas/Witnesses/HajosNonPeriodic.lean": 10,
+      "FugledeAtlas/Witnesses/SpectralNonTiles.lean": 13,
+      "FugledeAtlas.lean": 0,
+      "Solution.lean": 8,
+      "VerifyAxioms.lean": 0
+    }
+  },
+  "axioms_audit": {
+    "status": "PASS",
+    "audited_count": 40,
+    "zero_axiom_count": 7,
+    "constructive_propext_quot_count": 7,
+    "standard_three_axiom_count": 26,
+    "permitted_axioms_enforced": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "custom_axioms_used": false
+  },
+  "solution_six_kernels": {
+    "module": "Solution",
+    "leanchecker_s": 42.587,
+    "leanchecker_paranoid_s": 50.87,
+    "export_bytes": 348332435,
+    "leanexport_s": 16.026,
+    "con_leche_s": 33.174,
+    "con_ron_s": 17.581,
+    "nanoda_s": 45.28,
+    "status": "PASS"
+  },
+  "atlas_shards_six_kernels": {
+    "FugledeAtlas.Atlas.TileSpec_01": {
+      "module": "FugledeAtlas.Atlas.TileSpec_01",
+      "leanchecker_s": 179.068,
+      "leanchecker_paranoid_s": 327.826,
+      "export_bytes": 349869306,
+      "leanexport_s": 16.803,
+      "con_leche_s": 158.405,
+      "con_ron_s": 78.879,
+      "nanoda_s": 277.287,
+      "status": "PASS"
+    },
+    "FugledeAtlas.Atlas.TileSpec_02": {
+      "module": "FugledeAtlas.Atlas.TileSpec_02",
+      "leanchecker_s": 114.276,
+      "leanchecker_paranoid_s": 185.651,
+      "export_bytes": 349868660,
+      "leanexport_s": 16.797,
+      "con_leche_s": 142.573,
+      "con_ron_s": 77.206,
+      "nanoda_s": 155.134,
+      "status": "PASS"
+    },
+    "FugledeAtlas.Atlas.TileSpec_03": {
+      "module": "FugledeAtlas.Atlas.TileSpec_03",
+      "leanchecker_s": 104.464,
+      "leanchecker_paranoid_s": 169.916,
+      "export_bytes": 349885110,
+      "leanexport_s": 16.019,
+      "con_leche_s": 115.329,
+      "con_ron_s": 90.819,
+      "nanoda_s": 148.467,
+      "status": "PASS"
+    },
+    "FugledeAtlas.Atlas.TileSpec_04": {
+      "module": "FugledeAtlas.Atlas.TileSpec_04",
+      "leanchecker_s": 115.233,
+      "leanchecker_paranoid_s": 188.842,
+      "export_bytes": 349890908,
+      "leanexport_s": 16.94,
+      "con_leche_s": 146.642,
+      "con_ron_s": 77.712,
+      "nanoda_s": 156.079,
+      "status": "PASS"
+    },
+    "FugledeAtlas.Atlas.TileSpec_05": {
+      "module": "FugledeAtlas.Atlas.TileSpec_05",
+      "leanchecker_s": 108.734,
+      "leanchecker_paranoid_s": 180.901,
+      "export_bytes": 349906734,
+      "leanexport_s": 16.114,
+      "con_leche_s": 120.184,
+      "con_ron_s": 88.016,
+      "nanoda_s": 153.126,
+      "status": "PASS"
+    },
+    "FugledeAtlas.Atlas.TileSpec_06": {
+      "module": "FugledeAtlas.Atlas.TileSpec_06",
+      "leanchecker_s": 120.211,
+      "leanchecker_paranoid_s": 199.239,
+      "export_bytes": 349891085,
+      "leanexport_s": 18.234,
+      "con_leche_s": 152.958,
+      "con_ron_s": 67.011,
+      "nanoda_s": 161.317,
+      "status": "PASS"
+    },
+    "FugledeAtlas.Atlas.TileSpec_07": {
+      "module": "FugledeAtlas.Atlas.TileSpec_07",
+      "leanchecker_s": 210.608,
+      "leanchecker_paranoid_s": 264.062,
+      "export_bytes": 349896791,
+      "leanexport_s": 13.644,
+      "con_leche_s": 116.898,
+      "con_ron_s": 61.865,
+      "nanoda_s": 198.139,
+      "status": "PASS"
+    },
+    "FugledeAtlas.Atlas.TileSpec_08": {
+      "module": "FugledeAtlas.Atlas.TileSpec_08",
+      "leanchecker_s": 169.137,
+      "leanchecker_paranoid_s": 225.225,
+      "export_bytes": 349891501,
+      "leanexport_s": 13.155,
+      "con_leche_s": 86.944,
+      "con_ron_s": 50.233,
+      "nanoda_s": 118.911,
+      "status": "PASS"
+    },
+    "FugledeAtlas.Atlas.NonTile_01": {
+      "module": "FugledeAtlas.Atlas.NonTile_01",
+      "leanchecker_s": 50.608,
+      "leanchecker_paranoid_s": 93.791,
+      "export_bytes": 349678326,
+      "leanexport_s": 15.556,
+      "con_leche_s": 32.39,
+      "con_ron_s": 20.626,
+      "nanoda_s": 86.976,
+      "status": "PASS"
+    },
+    "FugledeAtlas.Atlas.NonTile_02": {
+      "module": "FugledeAtlas.Atlas.NonTile_02",
+      "leanchecker_s": 52.981,
+      "leanchecker_paranoid_s": 100.082,
+      "export_bytes": 350011243,
+      "leanexport_s": 14.732,
+      "con_leche_s": 38.633,
+      "con_ron_s": 20.15,
+      "nanoda_s": 98.075,
+      "status": "PASS"
+    },
+    "FugledeAtlas.Atlas.NonTile_03": {
+      "module": "FugledeAtlas.Atlas.NonTile_03",
+      "leanchecker_s": 68.383,
+      "leanchecker_paranoid_s": 89.924,
+      "export_bytes": 350050499,
+      "leanexport_s": 15.803,
+      "con_leche_s": 58.912,
+      "con_ron_s": 44.756,
+      "nanoda_s": 55.145,
+      "status": "PASS"
+    },
+    "FugledeAtlas.Atlas.NonTile_04": {
+      "module": "FugledeAtlas.Atlas.NonTile_04",
+      "leanchecker_s": 57.276,
+      "leanchecker_paranoid_s": 51.893,
+      "export_bytes": 350093172,
+      "leanexport_s": 12.712,
+      "con_leche_s": 31.664,
+      "con_ron_s": 18.459,
+      "nanoda_s": 45.557,
+      "status": "PASS"
+    }
+  },
+  "atlas_shards_wall_seconds": 1510.278,
+  "lean4lean_toolchain_note": {
+    "status": "INCOMPATIBLE_TOOLCHAIN_BINARY",
+    "detail": "Prebuilt lean4lean.exe in leanprover/lean4:v4.35.0 reports incompatible .olean header even on toolchain Std.olean; honestly excluded."
+  },
+  "negative_tamper_test": {
+    "status": "PASS",
+    "rejected_with_rc": 1,
+    "seconds": 4.259
+  },
+  "challenge_standalone_check": {
+    "status": "PASS",
+    "seconds": 0.78
+  },
+  "all_six_kernels_passed": true,
+  "total_modules_six_kernel_verified": 13
+}

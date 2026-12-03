@@ -1,0 +1,51 @@
+schema_version: "1.0"
+project: fuglede-spectral-tiling-frontier
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+toolchain: "leanprover/lean4:v4.35.0"
+mathlib_dependency: false
+palomar_contract:
+  challenge_file: "lean/Challenge.lean"
+  solution_file: "lean/Solution.lean"
+  axioms_file: "dist/AXIOMS.txt"
+  comparator_config: "lean/comparator.json"
+  fidelity_report: "lean/STATEMENT_FIDELITY.md"
+  max_file_lines_limit: 10000
+  observed_max_file_lines: 1762
+metrics:
+  lean_files: 26
+  total_lean_lines: 22257
+  verified_theorems: 20392
+  atlas_atomic_theorems: 20264
+  sorry_count: 0
+  admit_count: 0
+  native_decide_count: 0
+  custom_axioms_count: 0
+  audited_axioms_summary:
+    total_audited: 40
+    zero_axiom: 7
+    propext_quot_only: 7
+    standard_three_axioms: 26
+    forbidden: 0
+independent_kernels:
+  - name: lean
+    version: "4.35.0"
+    mode: "lake build"
+  - name: leanchecker
+    version: "4.35.0"
+    mode: "--fresh"
+  - name: leanchecker-paranoid
+    version: "4.35.0"
+    mode: "--fresh"
+  - name: con-leche
+    version: "4.35.0-bundle"
+    mode: "--verified"
+  - name: con-ron
+    version: "4.35.0-bundle"
+    mode: "--verified"
+  - name: nanoda_bin
+    version: "4.35.0-bundle"
+    mode: "permitted_axioms=[propext,Classical.choice,Quot.sound]"
+excluded_kernels:
+  - name: lean4lean
+    reason: "Prebuilt binary in leanprover/lean4:v4.35.0 fails with incompatible .olean header on toolchain Std.olean."

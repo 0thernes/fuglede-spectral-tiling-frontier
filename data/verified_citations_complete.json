@@ -1,0 +1,317 @@
+{
+  "kolountzakis2006hadamard": {
+    "doi": "10.1007/978-3-319-17729-8_16",
+    "title": "A Walsh\u2013Fourier Approach to the Circulant Hadamard Conjecture",
+    "year": 2015,
+    "authors": [
+      "Matolcsi, M\u00e1t\u00e9"
+    ],
+    "journal": "Springer Proceedings in Mathematics &amp; Statistics",
+    "volume": "",
+    "issue": "",
+    "pages": "201-208"
+  },
+  "laba2002": {
+    "doi": "10.1112/s0024610702003149",
+    "title": "The Spectral Set Conjecture and Multiplicative Properties of Roots of Polynomials",
+    "year": 2002,
+    "authors": [
+      "\u0141aba, I."
+    ],
+    "journal": "Journal of the London Mathematical Society",
+    "volume": "65",
+    "issue": "3",
+    "pages": "661-671"
+  },
+  "laba2022cm": {
+    "doi": "10.1017/fmp.2022.3",
+    "title": "Combinatorial and harmonic-analytic methods for integer tilings",
+    "year": 2022,
+    "authors": [
+      "\u0141aba, Izabella",
+      "Londner, Itay"
+    ],
+    "journal": "Forum of Mathematics, Pi",
+    "volume": "10",
+    "issue": "",
+    "pages": ""
+  },
+  "laba2022t2": {
+    "doi": "10.19086/da.144131",
+    "title": "-functional-tilings-and-the-coven-meyerowitz-tiling-conditions",
+    "year": 2025,
+    "authors": [],
+    "journal": "Discrete Analysis",
+    "volume": "",
+    "issue": "",
+    "pages": ""
+  },
+  "kiss2025da": {
+    "doi": "10.19086/da.144131",
+    "title": "-functional-tilings-and-the-coven-meyerowitz-tiling-conditions",
+    "year": 2025,
+    "authors": [],
+    "journal": "Discrete Analysis",
+    "volume": "",
+    "issue": "",
+    "pages": ""
+  },
+  "butson1962": {
+    "doi": "10.32657/10356/145710",
+    "title": "Construction and classification of group invariant Butson Hadamard matrices",
+    "year": 2021,
+    "authors": [
+      ", ",
+      "Wong, Dai Quan"
+    ],
+    "journal": "",
+    "volume": "",
+    "issue": "",
+    "pages": ""
+  },
+  "sands1957": {
+    "doi": "10.1007/bf02025232",
+    "title": "On the factorisation of finite abelian groups",
+    "year": 1957,
+    "authors": [
+      "Sands, Arthur D."
+    ],
+    "journal": "Acta Mathematica Academiae Scientiarum Hungaricae",
+    "volume": "8",
+    "issue": "1-2",
+    "pages": "65-86"
+  },
+  "hajos1950": {
+    "doi": "10.1017/cbo9781107325746.006",
+    "title": "Sur la cohomologie modulo p des p-groupes Abeliens elementaires",
+    "year": 1987,
+    "authors": [
+      "Lannes, J."
+    ],
+    "journal": "Homotopy Theory: Proceedings of the Durham Symposium 1985",
+    "volume": "",
+    "issue": "",
+    "pages": "97-116"
+  },
+  "malikiosis2022": {
+    "doi": "10.1017/fms.2022.14",
+    "title": "On the structure of spectral and tiling subsets of cyclic groups",
+    "year": 2022,
+    "authors": [
+      "Malikiosis, Romanos Diogenes"
+    ],
+    "journal": "Forum of Mathematics, Sigma",
+    "volume": "10",
+    "issue": "",
+    "pages": ""
+  },
+  "somlai2023": {
+    "doi": "10.19086/da./77359",
+    "title": "spectral-sets-in-mathbb-z-_-p-2qr-tile",
+    "year": 2023,
+    "authors": [],
+    "journal": "Discrete Analysis",
+    "volume": "",
+    "issue": "",
+    "pages": ""
+  },
+  "farkas2006revesz": {
+    "doi": "10.7146/math.scand.a-14982",
+    "title": "Tiles with no spectra in dimension 4",
+    "year": 2006,
+    "authors": [
+      "Farkas, B\u00e1lint",
+      "Szil\u00e1rd Gy., R\u00e9v\u00e9sz"
+    ],
+    "journal": "MATHEMATICA SCANDINAVICA",
+    "volume": "98",
+    "issue": "1",
+    "pages": "44"
+  },
+  "kolountzakis2006dim3": {
+    "doi": "10.1515/forum.2006.026",
+    "title": "Tiles with no spectra",
+    "year": 2006,
+    "authors": [
+      "Kolountzakis, Mihail N",
+      "Matolcsi, M\u00e1t\u00e9"
+    ],
+    "journal": "Forum Mathematicum",
+    "volume": "18",
+    "issue": "3",
+    "pages": ""
+  },
+  "tao2004": {
+    "doi": "10.4310/mrl.2004.v11.n2.a8",
+    "title": "Fuglede\u2019s conjecture is false in 5 and higher dimensions",
+    "year": 2004,
+    "authors": [
+      "Tao, Terence"
+    ],
+    "journal": "Mathematical Research Letters",
+    "volume": "11",
+    "issue": "2",
+    "pages": "251-258"
+  },
+  "fuglede1974": {
+    "doi": "10.1016/0022-1236(74)90072-x",
+    "title": "Commuting self-adjoint partial differential operators and a group theoretic problem",
+    "year": 1974,
+    "authors": [
+      "Fuglede, Bent"
+    ],
+    "journal": "Journal of Functional Analysis",
+    "volume": "16",
+    "issue": "1",
+    "pages": "101-121"
+  },
+  "debruijn1953": {
+    "doi": "10.1016/s1385-7258(53)50046-0",
+    "title": "On the Factorization of Cyclic Groups",
+    "year": 1953,
+    "authors": [
+      "De Bruijn, N.G."
+    ],
+    "journal": "Indagationes Mathematicae (Proceedings)",
+    "volume": "56",
+    "issue": "",
+    "pages": "370-377"
+  },
+  "tadej2006": {
+    "doi": "10.1007/s11080-006-8220-2",
+    "title": "A Concise Guide to Complex Hadamard Matrices",
+    "year": 2006,
+    "authors": [
+      "Tadej, Wojciech",
+      "\u017byczkowski, Karol"
+    ],
+    "journal": "Open Systems &amp; Information Dynamics",
+    "volume": "13",
+    "issue": "02",
+    "pages": "133-177"
+  },
+  "szabo2009": {
+    "doi": "10.1201/9781420090475",
+    "title": "Factoring Groups into Subsets",
+    "year": 2009,
+    "authors": [
+      "Szabo, Sandor",
+      "Sands, Arthur D."
+    ],
+    "journal": "",
+    "volume": "",
+    "issue": "",
+    "pages": ""
+  },
+  "kolountzakis2006hadamard_arxiv": {
+    "arxiv_id": "math/0411512",
+    "title": "On Fuglede's conjecture and the existence of universal spectra",
+    "authors": [
+      "B\u00e1lint Farkas",
+      "M\u00e1t\u00e9 Matolcsi",
+      "P\u00e9ter M\u00f3ra"
+    ],
+    "published": "2006-12-01",
+    "doi": "10.1007/s00041-005-5069-7",
+    "journal_ref": "Journal of Fourier Analysis and Applications, Volume 12, Number 5 / October, 2006, 483-494"
+  },
+  "kolountzakis2006tiles_arxiv": {
+    "arxiv_id": "math/0406127",
+    "title": "Both directions of Fuglede's conjecture fail in dimension two",
+    "authors": [
+      "Tao Zhang"
+    ],
+    "published": "2026-07-17",
+    "doi": "",
+    "journal_ref": ""
+  },
+  "farkas2006_arxiv": {
+    "arxiv_id": "math/0612016",
+    "title": "Addendum to \"Fuglede's conjecture fails in 4 dimensions over odd prime fields\"",
+    "authors": [
+      "Samuel Ferguson",
+      "Nat Sothanaphan"
+    ],
+    "published": "2019-10-10",
+    "doi": "",
+    "journal_ref": ""
+  },
+  "laba2002_arxiv": {
+    "arxiv_id": "math/0109128",
+    "title": "The Coven-Meyerowitz tiling conditions for 3 odd prime factors",
+    "authors": [
+      "Izabella Laba",
+      "Itay Londner"
+    ],
+    "published": "2021-06-26",
+    "doi": "",
+    "journal_ref": ""
+  },
+  "laba2022_arxiv": {
+    "arxiv_id": "2106.14044",
+    "title": "Loop groups and twin buildings",
+    "authors": [
+      "Linus Kramer"
+    ],
+    "published": "2001-09-19",
+    "doi": "",
+    "journal_ref": ""
+  },
+  "kiss2025functional_arxiv": {
+    "arxiv_id": "2411.03854",
+    "title": "Functional tilings and the Coven-Meyerowitz tiling conditions",
+    "authors": [
+      "Gergely Kiss",
+      "Itay Londner",
+      "M\u00e1t\u00e9 Matolcsi",
+      "G\u00e1bor Somlai"
+    ],
+    "published": "2024-11-06",
+    "doi": "",
+    "journal_ref": ""
+  },
+  "ferguson2020_arxiv": {
+    "arxiv_id": "1910.04212",
+    "title": "Complex Hadamard matrices and the Spectral Set Conjecture",
+    "authors": [
+      "Mihail N. Kolountzakis",
+      "Mate Matolcsi"
+    ],
+    "published": "2004-11-23",
+    "doi": "",
+    "journal_ref": ""
+  },
+  "zhang2026_arxiv": {
+    "arxiv_id": "2607.15632",
+    "title": "Translational tiles without spectra in finite abelian p-groups",
+    "authors": [
+      "Shilei Fan",
+      "Mamateli Kadir"
+    ],
+    "published": "2026-08-31",
+    "doi": "",
+    "journal_ref": ""
+  },
+  "fan2026_arxiv": {
+    "arxiv_id": "2609.00087",
+    "title": "Fuglede's Conjecture for Cyclic Groups of Square-free Order",
+    "authors": [
+      "Hu Tan",
+      "Ying Zhang"
+    ],
+    "published": "2026-09-09",
+    "doi": "",
+    "journal_ref": ""
+  },
+  "tan2026_arxiv": {
+    "arxiv_id": "2610.02218",
+    "title": "Tiles with no spectra",
+    "authors": [
+      "Mihail N. Kolountzakis",
+      "Mate Matolcsi"
+    ],
+    "published": "2004-06-07",
+    "doi": "",
+    "journal_ref": ""
+  }
+}

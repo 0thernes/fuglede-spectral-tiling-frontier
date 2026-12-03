@@ -1,0 +1,11 @@
+name	color	description
+bug	d73a4a	Defective logic or broken behavior in code, scripts, or proofs
+issue	e99695	Operational, tooling, or packaging snag
+error	b60205	Incorrect mathematical statement, citation, or runtime failure
+problem	d93f0b	External blocker or upstream toolchain incompatibility
+concern	fbca04	Soundness, performance, or warning concern worth tracking
+dilemma	f9d0c4	Design tradeoff with two defensible engineering choices
+conflict	c2e0c6	Inconsistency between two files, docs, or specifications
+gap	bfd4f2	Missing coverage, test, or missing artifact
+hole	5319e7	Proof or verification hole requiring closure
+blindspot	0052cc	Hidden assumption, epistemic boundary, or unexamined edge case

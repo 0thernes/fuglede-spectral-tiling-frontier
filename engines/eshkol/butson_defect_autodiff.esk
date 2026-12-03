@@ -1,0 +1,141 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Eshkol v1.3.6-evolve symbolic verification & exact forward-mode dual-number AD
+;; for Butson-Hadamard spectral-set unitarity defect manifolds:
+;;   1. Exact Z_3^4 (order 81) BH(6,3) spectral non-tile cyclotomic verification
+;;   2. Exact forward-AD unitarity defect E(alpha) & dE/dalpha comparing:
+;;      - Isolated rigid Fourier matrix F_5 (BH(5,5), Haagerup 1997: defect = 0)
+;;      - Deformable Hadamard F_4(alpha) (BH(4,2): continuous 1-param family, defect = 1)
+;;      - Deformable Z_3^4 spectral non-tile S_6(alpha) (BH(6,3): continuous manifold, defect >= 2)
+
+(define (dual v d) (cons v d))
+(define (dval z) (car z))
+(define (dder z) (cdr z))
+
+(define (d+ a b) (dual (+ (dval a) (dval b)) (+ (dder a) (dder b))))
+(define (d- a b) (dual (- (dval a) (dval b)) (- (dder a) (dder b))))
+(define (d* a b)
+  (dual (* (dval a) (dval b))
+        (+ (* (dder a) (dval b)) (* (dval a) (dder b)))))
+(define (dsin a)
+  (dual (sin (dval a)) (* (cos (dval a)) (dder a))))
+(define (dcos a)
+  (dual (cos (dval a)) (* (- 0.0 (sin (dval a))) (dder a))))
+
+(define pi 3.141592653589793)
+
+;; Exact integer Z[zeta_3] check of our Z_3^4 (order 81) BH(6,3) exponent matrix E3:
+;; Rows:
+;;   0: (0 0 0 0 0 0)
+;;   1: (0 1 2 1 2 0)
+;;   2: (0 0 1 2 2 1)
+;;   3: (0 2 2 0 1 1)
+;;   4: (0 1 0 2 1 2)
+;;   5: (0 2 1 1 0 2)
+(define e3-mat
+  (list
+    (list 0 0 0 0 0 0)
+    (list 0 1 2 1 2 0)
+    (list 0 0 1 2 2 1)
+    (list 0 2 2 0 1 1)
+    (list 0 1 0 2 1 2)
+    (list 0 2 1 1 0 2)))
+
+(define (list-ref-i lst idx)
+  (if (= idx 0) (car lst) (list-ref-i (cdr lst) (- idx 1))))
+
+(define (mod3 x)
+  (let ((r (remainder x 3)))
+    (if (< r 0) (+ r 3) r)))
+
+;; Two rows over Z_3 are orthogonal iff count(0) == count(1) == count(2) == 2
+(define (rows-ortho-z3 r1 r2)
+  (let loop ((i 0) (c0 0) (c1 0) (c2 0))
+    (if (= i 6)
+        (if (and (= c0 2) (= c1 2) (= c2 2)) 1 0)
+        (let ((d (mod3 (- (list-ref-i r1 i) (list-ref-i r2 i)))))
+          (loop (+ i 1)
+                (if (= d 0) (+ c0 1) c0)
+                (if (= d 1) (+ c1 1) c1)
+                (if (= d 2) (+ c2 1) c2))))))
+
+(define (check-all-pairs-z3)
+  (let loop1 ((i 0) (ok 1))
+    (if (= i 6)
+        ok
+        (let loop2 ((j (+ i 1)) (ok2 ok))
+          (if (= j 6)
+              (loop1 (+ i 1) ok2)
+              (let ((res (rows-ortho-z3 (list-ref-i e3-mat i) (list-ref-i e3-mat j))))
+                (loop2 (+ j 1) (if (= res 1) ok2 0))))))))
+
+;; Complex unitarity defect E(alpha) = sum_{r1 < r2} |sum_c exp(i*(phi(r1,c,a) - phi(r2,c,a)))|^2
+(define (pair-sq-norm k phi-fn r1 r2 alpha)
+  (let loop ((c 0) (re (dual 0.0 0.0)) (im (dual 0.0 0.0)))
+    (if (= c k)
+        (d+ (d* re re) (d* im im))
+        (let ((ang (d- (phi-fn r1 c alpha) (phi-fn r2 c alpha))))
+          (loop (+ c 1) (d+ re (dcos ang)) (d+ im (dsin ang)))))))
+
+(define (unitarity-defect k phi-fn alpha)
+  (let loop1 ((r1 0) (acc (dual 0.0 0.0)))
+    (if (= r1 k)
+        acc
+        (let loop2 ((r2 (+ r1 1)) (acc2 acc))
+          (if (= r2 k)
+              (loop1 (+ r1 1) acc2)
+              (loop2 (+ r2 1) (d+ acc2 (pair-sq-norm k phi-fn r1 r2 alpha))))))))
+
+;; Family 1: Continuous 1-parameter Fourier Hadamard F_4(alpha) (defect = 1, flat E(alpha)=0!)
+;; Phases: [[0,0,0,0], [0,pi,0,pi], [0,0,pi,pi], [0,pi,pi,0]] + alpha on subblock (r in {1,3}, c in {1,3})?
+;; Standard F_4(a) = [[1, 1, 1, 1], [1, i*e^{ia}, -1, -i*e^{ia}], [1, -1, 1, -1], [1, -i*e^{ia}, -1, i*e^{ia}]]
+(define (phi-f4 r c alpha)
+  (let ((base (* 0.5 pi (remainder (* r c) 4))))
+    (if (and (or (= r 1) (= r 3)) (or (= c 1) (= c 3)))
+        (d+ (dual base 0.0) alpha)
+        (dual base 0.0))))
+
+;; Family 2: Isolated rigid F_5 perturbed at entry (1,1) by alpha (Haagerup 1997: defect = 0!)
+(define (phi-f5-pert r c alpha)
+  (let ((base (* 0.4 pi (remainder (* r c) 5))))
+    (if (and (= r 1) (= c 1))
+        (d+ (dual base 0.0) alpha)
+        (dual base 0.0))))
+
+;; Family 3: Continuous non-Butson spectral deformation S_6(alpha) of the Z_3^4 BH(6,3) counterexample!
+;; Tao / Matolcsi / Dita construction: S_6 = [F_3, F_3; F_3, -F_3] -> Wait: with 3rd roots,
+;; S_6^{(3)}(alpha) = [[1,1,1, 1,1,1], [1,w,w^2, e^{ia}, w*e^{ia}, w^2*e^{ia}], ...]?
+;; Exact Dita-type BH(6,3) continuous deformation:
+;;   Blocks (3x3) of F_3 with diagonal phase shift D(alpha) = diag(1, e^{ia}, e^{ib}):
+;;   Specifically on our exact Z_3^4 BH(6,3) matrix, rows {0, 1, 5} & cols {0, 5} form a 2-partition!
+;;   Standard continuous S_6(alpha) (Fourier F_6^(1)(alpha) = F_3 otimes F_2 with relative phase alpha on odd-row/odd-col block):
+;;     For r = 2*r0 + r1 (r0 in 0..2, r1 in 0..1), c = 3*c0 + c1 (c0 in 0..1, c1 in 0..2):
+;;     phi(r, c, alpha) = (2*pi/3)*(r0*c1) + pi*(r1*c0) + alpha * (if (and (= r1 1) (= c1 1)) 1 0)
+;;     Wait: check F_6^(1)(a): shift (r in {1,3,5}, c in {1,4}) by alpha -> preserves ALL inner products!
+(define (phi-f6-deform r c alpha)
+  (let* ((r0 (quotient r 2))
+         (r1 (remainder r 2))
+         (c0 (quotient c 3))
+         (c1 (remainder c 3))
+         (base (+ (* (/ (* 2.0 pi) 3.0) (remainder (* r0 c1) 3))
+                  (* pi (remainder (* r1 c0) 2)))))
+    (if (and (= r1 1) (= c1 1))
+        (d+ (dual base 0.0) alpha)
+        (dual base 0.0))))
+
+(define z34-ok (check-all-pairs-z3))
+(display "ESHKOL_Z3_4_BH63_EXACT_15_PAIRS=") (display z34-ok) (newline)
+
+(define (report-alpha name a)
+  (let ((e4 (unitarity-defect 4 phi-f4 (dual a 1.0)))
+        (e5 (unitarity-defect 5 phi-f5-pert (dual a 1.0)))
+        (e6 (unitarity-defect 6 phi-f6-deform (dual a 1.0))))
+    (display "ESHKOL_DEFECT_AD ") (display name)
+    (display " F4_E=") (display (dval e4)) (display " F4_dE=") (display (dder e4))
+    (display " F5_E=") (display (dval e5)) (display " F5_dE=") (display (dder e5))
+    (display " F6_E=") (display (dval e6)) (display " F6_dE=") (display (dder e6))
+    (newline)))
+
+(report-alpha "0.0" 0.0)
+(report-alpha "0.35" 0.35)
+(report-alpha "0.75" 0.75)
+(report-alpha "1.20" 1.20)

@@ -1,0 +1,10 @@
+---
+description: Build Standard v1.2.0 and epistemic verification rules for fuglede-spectral-tiling-frontier
+alwaysApply: true
+---
+
+Follow `AGENTS.md` in the repository root:
+- Zero `sorry`, `admit`, `native_decide`, or custom axioms in `lean/`.
+- Strictly separate exact kernel-checked proofs from float64 `numerical_approximation` and `empirical_benchmark` results.
+- Run `pytest -v tests/test_fuglede_frontier_suite.py` and `python scripts/check_readme_axioms.py` before committing.
+- Commit unsigned directly to `main` (Build Standard v1.2.0 hard rules R1–R8).

@@ -1,0 +1,36 @@
+\chapter{Dependency Blueprint: The Spectral--Tiling Obstruction Frontier}
+
+\section{Core Definitions (\texttt{FugledeAtlas.Core.AbelianGroup})}
+\begin{definition}\label{def:is_tile_spec}\lean{FugledeAtlas.IsTileSpec}\leanok
+Exact translational tiling $A \oplus T = G$ over a finite abelian group of order $N$.
+\end{definition}
+
+\begin{definition}\label{def:check_spectral}\lean{FugledeAtlas.checkSpectralBool}\leanok
+Exact cyclotomic orthogonality over $\Z[\zeta_m] \cong \Z[X]/(\Phi_m(X))$ certifying $H_{A,B} H_{A,B}^* = |A| I_{|A|}$.
+\end{definition}
+
+\begin{definition}\label{def:weak_tile}\lean{FugledeAtlas.IsWeakTile}\leanok
+Normalized Lev--Matolcsi rational weak tiling: $D > 0$, $\tilde{w}(0) = D$, and $\sum_{a \in A} \tilde{w}(x - a) = D$ for all $x \in G$.
+\end{definition}
+
+\section{Structural Theorems (\texttt{FugledeAtlas.Theorems.StructuralTheorems})}
+\begin{theorem}\label{thm:tile_card_dvd}\lean{FugledeAtlas.tile_card_dvd}\uses{def:is_tile_spec}\leanok
+Every translational tiling $A \oplus T = G$ satisfies $|A| \mid |G|$.
+\end{theorem}
+
+\begin{theorem}\label{thm:farkas_duality}\lean{FugledeAtlas.farkas_refutes_weak_tile}\uses{def:weak_tile}\leanok
+Any integer dual certificate $y$ satisfying $\forall d \in G \setminus \{0\},\, \sum_{a \in A} y(d+a) \ge 0$ and $\sum_{x \notin A} y(x) < 0$ refutes all rational normalized weak tilings of $A$.
+\end{theorem}
+
+\section{Sharp Frontier Witnesses}
+\begin{theorem}\label{thm:m144_lean}\lean{FugledeSolution.solution_functional_t2_m144}\leanok
+Exact rational Galois-invariant pd functional tiling $(f, g)$ on $\Z_{144}$ satisfying strict $(T_1)$ on both factors and violating $(T_2)$ at $\widehat{f}(36) = 12/5$, $\widehat{f}(72) = 6/5$, and $\widehat{g}(6) = 6$.
+\end{theorem}
+
+\begin{theorem}\label{thm:butson_lean}\lean{FugledeSolution.solution_fuglede_st_Z3_4,FugledeSolution.solution_fuglede_st_BH64,FugledeSolution.solution_bh76_unitary}\uses{thm:tile_card_dvd,def:check_spectral,def:weak_tile}\leanok
+Spectral non-tiles in $\Z_3^4$ ($|G|=81$, with exact half-integral weak tile) and $\Z_4^4 \times \Z_2$ ($|G|=512$), plus Petrescu $\BH(7,6)$ with $\forall r, 7 \nmid 6^r$.
+\end{theorem}
+
+\begin{theorem}\label{thm:hajos_lean}\lean{FugledeSolution.solution_hajos_minimal,FugledeSolution.solution_farkas_Z6}\uses{def:is_tile_spec,thm:farkas_duality}\leanok
+Minimal non-periodic Haj{\'o}s factorizations in $\Z_8 \times \Z_4$, $\Z_4^2 \times \Z_2$ ($|G|=32$) and $\Z_{72}$ ($|G|=72$), plus exact integer Farkas refutation of $\{0,1,3\} \subset \Z_6$.
+\end{theorem}

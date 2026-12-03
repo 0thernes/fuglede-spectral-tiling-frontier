@@ -1,0 +1,11 @@
+name: Mathematical Erratum or Counterexample
+description: Report a mathematical error, citation mistake, or falsifying counterexample against CLAIMS.md.
+labels: ["error"]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim ID / Theorem reference and technical details
+      placeholder: Reference the Claim ID from CLAIMS.md or Theorem number from paper/main.tex.
+    validations:
+      required: true

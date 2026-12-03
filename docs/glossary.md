@@ -1,0 +1,11 @@
+# Glossary (`docs/glossary.md`)
+
+- **Butson Hadamard matrix $\BH(k, q)$:** A $k \times k$ matrix with entries in the $q$-th roots of unity $\{\zeta_q^0, \dots, \zeta_q^{q-1}\}$ satisfying $H H^* = k I_k$.
+- **Coven–Meyerowitz conditions $(T_1), (T_2)$:** Cyclotomic divisibility criteria governing integer and finite-cyclic tilings. For a functional tiling $f * g = \mathbf{1}_{\Z_M}$, $(T_1)$ equates $\widehat{f}(0)$ with the product of prime bases over prime-power zeros $S_f$, and $(T_2)$ requires $\widehat{f}(M/(q_1\cdots q_s)) = 0$ for every coprime subset $\{q_1,\dots,q_s\} \subseteq S_f$.
+- **Farkas dual certificate:** An integer vector $y \colon G \to \Z$ satisfying $\sum_{a \in A} y(d + a) \ge 0$ for all $d \in G \setminus \{0\}$ and $\sum_{x \in G \setminus A} y(x) < 0$, constructively refuting all rational normalized weak tilings of $A$.
+- **Fuglede's conjecture:** The assertion that a subset $A \subseteq G$ tiles $G$ by translations ($T$) if and only if it admits an orthogonal spectrum of characters ($S$). Now known to fail in both directions for $\R^d$ ($d \ge 2$) and many finite abelian groups, while remaining open for $\R^1$ and general cyclic groups $\Z_N$.
+- **Galois-invariant function:** A function $f \colon \Z_M \to \R$ whose value $f(x)$ depends only on $\gcd(x, M)$, reducing its DFT to integer Ramanujan sums $c_q(k)$.
+- **Hajós property:** A finite abelian group $G$ has the Hajós property if in every tiling factorization $A \oplus B = G$, at least one factor is periodic ($A + g = A$ for some $g \neq 0$).
+- **Normalized weak tiling (Lev–Matolcsi):** A non-negative weight function $w \colon G \to \R_{\ge 0}$ with $w(0) = 1$ (excluding trivial uniform weights) satisfying $(\mathbf{1}_A * w)(x) = 1$ for every $x \in G$.
+- **Palomar contract:** A compact specification module (`Challenge.lean`, $< 150$ lines) paired with an independently checked proof module (`Solution.lean`) and axiom audit (`dist/AXIOMS.txt`).
+- **Quantum Geometric Tensor (QGT):** The Hermitian tensor $Q_{\mu\nu} = g_{\mu\nu} - \tfrac{i}{2}\Omega_{\mu\nu}$ on parameterized quantum states, decomposing into the symmetric Fubini–Study Riemannian metric $g_{\mu\nu}$ and antisymmetric Berry curvature $\Omega_{\mu\nu}$.

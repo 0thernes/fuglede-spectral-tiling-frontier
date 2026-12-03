@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "contracts": [
+    {"challenge": "FugledeChallenge.Stmt_TileDivisibility", "solution": "FugledeSolution.solution_tile_divisibility"},
+    {"challenge": "FugledeChallenge.Stmt_FarkasDuality", "solution": "FugledeSolution.solution_farkas_duality"},
+    {"challenge": "FugledeChallenge.Stmt_FunctionalT2_M144", "solution": "FugledeSolution.solution_functional_t2_m144"},
+    {"challenge": "FugledeChallenge.Stmt_FugledeST_Z3_4", "solution": "FugledeSolution.solution_fuglede_st_Z3_4"},
+    {"challenge": "FugledeChallenge.Stmt_FugledeST_BH64", "solution": "FugledeSolution.solution_fuglede_st_BH64"},
+    {"challenge": "FugledeChallenge.Stmt_BH76_Unitary", "solution": "FugledeSolution.solution_bh76_unitary"},
+    {"challenge": "FugledeChallenge.Stmt_HajosMinimal", "solution": "FugledeSolution.solution_hajos_minimal"},
+    {"challenge": "FugledeChallenge.Stmt_FarkasZ6", "solution": "FugledeSolution.solution_farkas_Z6"}
+  ]
+}

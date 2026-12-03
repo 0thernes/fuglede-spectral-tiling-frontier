@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=./repo-standard.schema.json
+# Project manifest for the Build Standard for LLMs v1.2.0.
+standard: "1.2.0"
+name: "fuglede-spectral-tiling-frontier"
+description: "Sharp finite-group spectral-tiling obstruction thresholds (functional Coven-Meyerowitz M*=144, Butson Hadamard BH(6,3)/BH(6,4)/BH(7,6), minimal non-Hajos |G|=32/72, Farkas duality) certified by 20,392 zero-Mathlib Lean 4.35.0 theorems across 6 independent kernels."
+owner: "Alexander Stephen Donahue"
+year: 2026
+project_type: research
+stack: [python, rust, c-cpp, zig, other]
+flags:
+  public: true
+  package: false
+  visual: true
+  ui: false
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: true
+  concurrent: true
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+items:
+  A01: {status: done, evidence: "README.md"}
+  A02: {status: done, evidence: "README.md shields.io badges"}
+  A03: {status: done, evidence: "README.md Quickstart section"}
+  A04: {status: done, evidence: "README.md Usage Examples + examples/quickstart_demo.py"}
+  A05: {status: done, evidence: "README.md embedded 4 publication figures from docs/media/"}
+  A06: {status: done, evidence: "LICENSE (Apache-2.0) + LICENSE-DOCS (CC-BY-4.0)"}
+  A07: {status: done, evidence: "CHANGELOG.md"}
+  A08: {status: done, evidence: "VERSION (1.0.0) synchronized with CHANGELOG.md and CITATION.cff"}
+  A09: {status: done, evidence: "tests/test_fuglede_frontier_suite.py (14/14 pytest pass)"}
+  A10: {status: done, evidence: ".github/workflows/ci.yml runs on push, informational"}
+  A11: {status: done, evidence: ".github/workflows/release.yml triggered on v* tags"}
+  A12: {status: done, evidence: ".gitignore"}
+  A13: {status: done, evidence: ".gitattributes and .editorconfig"}
+  A14: {status: done, evidence: "CONTRIBUTING.md"}
+  A15: {status: done, evidence: "CODE_OF_CONDUCT.md"}
+  A16: {status: done, evidence: "SECURITY.md"}
+  A17: {status: done, evidence: "SUPPORT.md"}
+  A18: {status: done, evidence: ".github/ISSUE_TEMPLATE/{bug_report,math_erratum}.yml, zero PR template"}
+  A19: {status: partial, note: "GitHub About description and topics prepared; awaiting interactive gh auth login -h github.com for remote creation"}
+  A20: {status: done, evidence: "docs/architecture.md and full docs/ tree"}
+  A21: {status: done, evidence: "docs/adr/0001..0004.md"}
+  A22: {status: done, evidence: "CITATION.cff"}
+  A23: {status: done, evidence: "Clean unsigned commit history on main with real author identity"}
+  A24: {status: done, evidence: "Zero secrets, zero committed binaries/build caches, zero files > 5 MB"}
+  A25: {status: done, evidence: ".github/workflows/ci.yml ubuntu-latest + windows-latest matrix"}
+  A26: {status: done, evidence: "docs/media/social-preview.png"}
+  A27: {status: done, evidence: ".github/workflows/ci.yml deploy-pages job"}
+  A28: {status: n/a, note: "Research monograph & formalization repo; not a published package registry artifact (Cargo.toml scoped under engines/rust_spectral/)"}
+  A29: {status: done, evidence: "ROADMAP.md"}
+  A30: {status: done, evidence: ".github/labels.tsv with all 10 finding classes"}
+  A31: {status: done, evidence: "justfile, Makefile, scripts/dev.ps1, scripts/dev.sh"}
+  A32: {status: done, evidence: "AGENTS.md, CLAUDE.md, GEMINI.md, .cursor/rules/build-standard.mdc, llms.txt, llms-full.txt"}
+  A33: {status: done, evidence: "docs/configuration.md"}
+  A34: {status: n/a, note: "Offline mathematical verification & research repository; no long-running service"}
+  A35: {status: done, evidence: "docs/operations.md documenting SHA-256 manifests and offline portable git bundle mirror"}
+  A36: {status: n/a, note: "Offline mathematical repository; not deployed to a server"}
+  A37: {status: done, evidence: "docs/benchmarks.md Lean kernel 269x optimization & honest C11 vs ASM timings"}
+  A38: {status: n/a, note: "No web or desktop GUI"}
+  A39: {status: done, evidence: "THIRD_PARTY_NOTICES.md"}
+  A40: {status: n/a, note: "No runtime AI model calls or AI SDK dependencies"}
+  A41: {status: n/a, note: "Research formalization repo (docs/upgrading.md still provided for schema versioning)"}
+  A42: {status: done, evidence: "README.md Maintenance Status section"}
+  A43: {status: n/a, note: "Not a package (examples/quickstart_demo.py still provided)"}
+  A44: {status: done, evidence: "docs/faq.md and docs/glossary.md"}
+  A45: {status: n/a, note: "No personal data collected, stored, or processed"}
+  B01: {status: done, evidence: "justfile reproduce target + REPLICATION.md"}
+  B02: {status: done, evidence: "lean/lean-toolchain, lean/lake-manifest.json, engines/rust_spectral/Cargo.lock"}
+  B03: {status: done, evidence: "Deterministic Lean 4 builds, seeded RNG in pytest and QRNG benchmark"}
+  B04: {status: done, evidence: "CLAIMS.md"}
+  B05: {status: done, evidence: "tests/test_fuglede_frontier_suite.py falsifiable tests for C1-C10"}
+  B06: {status: done, evidence: "tests/test_fuglede_frontier_suite.py negative tests + Lean negative tamper test (0=1)"}
+  B07: {status: done, evidence: "Regression tests for F03, F11, F12 in pytest and Lean AdversarialTests.lean"}
+  B08: {status: done, evidence: "Golden datasets in data/ verified against SHA-256 and exact rational recomputation"}
+  B09: {status: n/a, note: "No external network API or protocol"}
+  B10: {status: done, evidence: "tests/test_fuglede_frontier_suite.py test_prop_check_divisibility_and_ramanujan_identities"}
+  B11: {status: done, evidence: "8-language differential verification (C11 vs x86-64 ASM 180,003 checks, C++23 vs Python vs Lean 4)"}
+  B12: {status: done, evidence: "C11/ASM oracle + C++23 exact rational simplex as independent reference oracles"}
+  B13: {status: done, evidence: "test_negative_and_mutant_perturbation_rejection + Lean AdversarialTests.lean"}
+  B14: {status: done, evidence: "Symmetry/translation invariance and complement-duality checks across all witnesses"}
+  B15: {status: n/a, note: "Replaced by 180,003 randomized differential C11-vs-ASM oracle checks and exact exhaustive finite-group verification"}
+  B16: {status: done, evidence: "Makefile sanitize target (-fsanitize=address,undefined) + Rust #![forbid(unsafe_code)]"}
+  B17: {status: done, evidence: "Makefile/justfile cargo clippy and py_compile report-only checks"}
+  B18: {status: done, evidence: "GCC -Wall -Wextra -Werror, cargo check, Zig strict compiler, Lean 4 dependent type kernel"}
+  B19: {status: done, evidence: "verify_lean_six_kernels.py isolated ThreadPoolExecutor parallel shard verification with per-shard tempdirs"}
+  B20: {status: done, evidence: "Exact rational arithmetic in C++23/Python/Lean; float64 stability bounds in Eshkol/Moonlab/QGTL"}
+  B21: {status: n/a, note: "No network service for fault injection"}
+  B22: {status: done, evidence: "lean/ (26 files, 20,392 zero-Mathlib Lean 4.35.0 theorems verified by 6 independent kernels)"}
+  B23: {status: n/a, note: "Formal verification uses dependent type theory in Lean 4.35.0 across 6 kernels rather than TLA+/Alloy"}
+  B24: {status: done, evidence: "Lean 4.35.0 kernel-checked proofs + Rust #![forbid(unsafe_code)]"}
+  B25: {status: n/a, note: "Formal verification uses full Lean 4 theorem proving rather than bounded C model checkers"}
+  B26: {status: done, evidence: "docs/benchmarks.md honest benchmarks including GCC C11 outperforming scalar ASM"}
+  B27: {status: done, evidence: "docs/benchmarks.md tracking before/after Lean kernel optimization timings (1,130s -> 4.2s)"}
+  B28: {status: done, evidence: "PREREGISTRATION.md matched controls (non-tile & subgroup controls) + 40 paired seeds"}
+  B29: {status: done, evidence: "Paired permutation significance tests in qrng_tiling_benchmark.py"}
+  B30: {status: done, evidence: "Cohen's d, Cliff's delta, and bootstrap 95% CIs in data/qrng_tiling_benchmark.json"}
+  B31: {status: done, evidence: "Holm-Bonferroni multiple-comparison correction (p_holm_raw, p_holm_log1p)"}
+  B32: {status: done, evidence: "PREREGISTRATION.md"}
+  B33: {status: n/a, note: "No machine learning model training"}
+  B34: {status: n/a, note: "No runtime AI model or LLM evaluation pipeline"}
+  B35: {status: done, evidence: ".github/workflows/ci.yml gitleaks security scan (report-only)"}
+  B36: {status: done, evidence: "docs/threat-model.md"}
+  B37: {status: done, evidence: ".github/workflows/release.yml SHA256SUMS + root MANIFEST.sha256"}
+  B38: {status: done, evidence: ".github/workflows/release.yml attest-build-provenance"}
+  B39: {status: done, evidence: "data/MANIFEST.sha256"}
+  B40: {status: done, evidence: "docs/run-log.md"}
+  B41: {status: done, evidence: "LIMITATIONS.md"}
+  B42: {status: done, evidence: "CLAIMS.md + FALSIFIABILITY.md"}
+  B43: {status: done, evidence: "REPLICATION.md"}
+  B44: {status: done, evidence: "REPLICATION.md dated clean-room verification log"}
+  B45: {status: done, evidence: "docs/reviews/{HARDENING_CYCLE_1..3,TEN_PASS_REVIEW}.md"}

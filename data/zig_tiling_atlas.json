@@ -1,0 +1,37 @@
+{
+  "stats": {
+    "groups_exhaustively_classified": 26,
+    "total_normalized_subsets_checked": 461318,
+    "total_tiles": 7008,
+    "total_spectral_sets": 7008,
+    "witness_lines_emitted": 1192
+  },
+  "groups": [
+    {"name": "Z2", "n": 2, "subsets_checked": 2, "tiles": 2, "periodic_tiles": 1, "nonperiodic_tiles": 1, "both_nonperiodic_factorizations": 0, "spectral": 2, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z3", "n": 3, "subsets_checked": 4, "tiles": 2, "periodic_tiles": 1, "nonperiodic_tiles": 1, "both_nonperiodic_factorizations": 0, "spectral": 2, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z4", "n": 4, "subsets_checked": 8, "tiles": 5, "periodic_tiles": 2, "nonperiodic_tiles": 3, "both_nonperiodic_factorizations": 0, "spectral": 5, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z2xZ2", "n": 4, "subsets_checked": 8, "tiles": 5, "periodic_tiles": 4, "nonperiodic_tiles": 1, "both_nonperiodic_factorizations": 0, "spectral": 5, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z5", "n": 5, "subsets_checked": 16, "tiles": 2, "periodic_tiles": 1, "nonperiodic_tiles": 1, "both_nonperiodic_factorizations": 0, "spectral": 2, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z6", "n": 6, "subsets_checked": 32, "tiles": 9, "periodic_tiles": 3, "nonperiodic_tiles": 6, "both_nonperiodic_factorizations": 0, "spectral": 9, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z7", "n": 7, "subsets_checked": 64, "tiles": 2, "periodic_tiles": 1, "nonperiodic_tiles": 1, "both_nonperiodic_factorizations": 0, "spectral": 2, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z8", "n": 8, "subsets_checked": 128, "tiles": 20, "periodic_tiles": 5, "nonperiodic_tiles": 15, "both_nonperiodic_factorizations": 0, "spectral": 20, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z4xZ2", "n": 8, "subsets_checked": 128, "tiles": 28, "periodic_tiles": 11, "nonperiodic_tiles": 17, "both_nonperiodic_factorizations": 0, "spectral": 28, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z2^3", "n": 8, "subsets_checked": 128, "tiles": 44, "periodic_tiles": 15, "nonperiodic_tiles": 29, "both_nonperiodic_factorizations": 0, "spectral": 44, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z9", "n": 9, "subsets_checked": 256, "tiles": 12, "periodic_tiles": 2, "nonperiodic_tiles": 10, "both_nonperiodic_factorizations": 0, "spectral": 12, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z3xZ3", "n": 9, "subsets_checked": 256, "tiles": 30, "periodic_tiles": 5, "nonperiodic_tiles": 25, "both_nonperiodic_factorizations": 0, "spectral": 30, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z10", "n": 10, "subsets_checked": 512, "tiles": 23, "periodic_tiles": 3, "nonperiodic_tiles": 20, "both_nonperiodic_factorizations": 0, "spectral": 23, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z11", "n": 11, "subsets_checked": 1024, "tiles": 2, "periodic_tiles": 1, "nonperiodic_tiles": 1, "both_nonperiodic_factorizations": 0, "spectral": 2, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z12", "n": 12, "subsets_checked": 2048, "tiles": 90, "periodic_tiles": 12, "nonperiodic_tiles": 78, "both_nonperiodic_factorizations": 0, "spectral": 90, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z6xZ2", "n": 12, "subsets_checked": 2048, "tiles": 138, "periodic_tiles": 24, "nonperiodic_tiles": 114, "both_nonperiodic_factorizations": 0, "spectral": 138, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z13", "n": 13, "subsets_checked": 4096, "tiles": 2, "periodic_tiles": 1, "nonperiodic_tiles": 1, "both_nonperiodic_factorizations": 0, "spectral": 2, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z14", "n": 14, "subsets_checked": 8192, "tiles": 73, "periodic_tiles": 3, "nonperiodic_tiles": 70, "both_nonperiodic_factorizations": 0, "spectral": 73, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z15", "n": 15, "subsets_checked": 16384, "tiles": 108, "periodic_tiles": 3, "nonperiodic_tiles": 105, "both_nonperiodic_factorizations": 0, "spectral": 108, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z16", "n": 16, "subsets_checked": 32768, "tiles": 251, "periodic_tiles": 20, "nonperiodic_tiles": 231, "both_nonperiodic_factorizations": 0, "spectral": 251, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z8xZ2", "n": 16, "subsets_checked": 32768, "tiles": 571, "periodic_tiles": 58, "nonperiodic_tiles": 513, "both_nonperiodic_factorizations": 0, "spectral": 571, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z4xZ4", "n": 16, "subsets_checked": 32768, "tiles": 715, "periodic_tiles": 74, "nonperiodic_tiles": 641, "both_nonperiodic_factorizations": 0, "spectral": 715, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z4xZ2xZ2", "n": 16, "subsets_checked": 32768, "tiles": 1163, "periodic_tiles": 158, "nonperiodic_tiles": 1005, "both_nonperiodic_factorizations": 0, "spectral": 1163, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z2^4", "n": 16, "subsets_checked": 32768, "tiles": 1867, "periodic_tiles": 486, "nonperiodic_tiles": 1381, "both_nonperiodic_factorizations": 0, "spectral": 1867, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z18", "n": 18, "subsets_checked": 131072, "tiles": 553, "periodic_tiles": 19, "nonperiodic_tiles": 534, "both_nonperiodic_factorizations": 0, "spectral": 553, "tile_not_spectral": 0, "spectral_not_tile": 0},
+    {"name": "Z6xZ3", "n": 18, "subsets_checked": 131072, "tiles": 1291, "periodic_tiles": 55, "nonperiodic_tiles": 1236, "both_nonperiodic_factorizations": 0, "spectral": 1291, "tile_not_spectral": 0, "spectral_not_tile": 0}
+  ]
+}

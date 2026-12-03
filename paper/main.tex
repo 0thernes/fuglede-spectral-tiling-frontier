@@ -1,0 +1,456 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\definecolor{linknavy}{HTML}{1B365D}
+\definecolor{citered}{HTML}{8B1E3F}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linknavy,
+  citecolor=citered,
+  urlcolor=linknavy,
+  pdftitle={The Spectral-Tiling Obstruction Frontier: Sharp Finite-Group Thresholds, Functional Coven-Meyerowitz Rigidity, Exact Farkas Dual Certificates, and Quantum Fourier Geometry},
+  pdfauthor={Alexander Stephen Donahue}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\BH}{\mathrm{BH}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gcdop}{\operatorname{gcd}}
+
+\title[The Spectral--Tiling Obstruction Frontier]{The Spectral--Tiling Obstruction Frontier:\\
+Sharp Finite-Group Thresholds, Functional Coven--Meyerowitz Rigidity,\\
+Exact Farkas Dual Certificates, and Quantum Fourier Geometry}
+
+\author[A. S. Donahue]{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, WA, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+\textbf{Preprint --- Not peer reviewed.} Independent open research with transparent AI-assisted formalization and polyglot engineering disclosure (Section~\ref{sec:epistemic}). Machine-checked artifacts: 20,392 zero-Mathlib Lean~4.35.0 theorems.}
+
+\subjclass[2020]{Primary 42B05, 20K01, 52C22; Secondary 05B20, 68V20, 81P68}
+\keywords{Fuglede's conjecture, Coven--Meyerowitz conditions, functional tilings, Butson Hadamard matrices, Haj{\'o}s property, weak tiling, Farkas duality, Lean 4 formal verification, quantum geometric tensor}
+
+\begin{document}
+
+\begin{abstract}
+We establish a linked chain of sharp finite-group obstruction thresholds governing the breakdown of spectral--tiling equivalence (Fuglede's conjecture), functional Coven--Meyerowitz rigidity, weak-tiling linear programming duality, and Haj{\'o}s periodic factorization across finite abelian groups, backed by a zero-Mathlib Lean~4.35.0 library of 20,392 individually kernel-checked theorems and an eight-language independent verification stack.
+First, resolving the sharp minimal-order question left open by the counterexample of Kiss, Londner, Matolcsi, and Somlai (\emph{Discrete Analysis} 2025:18), an exhaustive Ramanujan-sum mixed-integer linear program over all moduli $1 \le M \le 150$ establishes that no rational Galois-invariant positive-definite functional tiling $(f,g)$ satisfying the strict $(T_1)$ condition violates $(T_2)$ for $M \le 143$, whereas at the exact threshold $M^* = 144 = 2^4 \cdot 3^2$ an explicit rational pair $(f,g)$ with $10f, 24g \in \Z_{\ge 0}$ and $\sum f = \sum g = 12$ satisfies strict $(T_1)$ on both factors while violating $(T_2)$ simultaneously at $\widehat{f}(36) = 12/5$, $\widehat{f}(72) = 6/5$, and $\widehat{g}(6) = 6$.
+Second, we resolve minimal abelian-group embeddings of small Butson Hadamard obstructions: CaDiCaL SAT proves that no $6$-element spectral subset exists in $\Z_3^3$, whereas $\Z_3^4$ ($|G|=81$) admits an explicit $\BH(6,3)$ spectral non-tile $A$ ($6 \nmid 81$) together with an exact half-integral Lev--Matolcsi weak-tiling weight $w \in \{0, \tfrac{1}{2}, 1\}^{81}$; over $\Z_4$-modules, exhaustive classification of all canonical $\BH(6,4)$ row profiles proves that the minimal dephased embedding group is $\Z_4^4 \times \Z_2$ ($|G|=512$), ruling out $\Z_4^3$ and $\Z_4^4$; and we formally certify a Petrescu-type $\BH(7,6)$ witness together with $7 \nmid 6^r$ for all $r \in \N$.
+Third, combining an exhaustive bit-parallel Zig classification of all $461{,}318$ normalized subsets across all $26$ finite abelian groups of order $2 \le |G| \le 18$ ($7{,}008$ tiles $=$ $7{,}008$ spectral sets, zero Fuglede gaps) with SAT unsatisfiability across orders $20, 24, 27, 28, 30$ and explicit non-periodic factorizations at orders $32$ and $72$, we establish sharp minimal non-Haj{\'o}s thresholds at $|G| = 32$ ($\Z_8 \times \Z_4$, $\Z_4^2 \times \Z_2$) and cyclic order $|G| = 72$ ($\Z_{72}$), alongside an exact constructive integer Farkas duality theorem refuting all rational weak tilings of $\{0,1,3\} \subset \Z_6$.
+Finally, we report two pre-registered computational studies (explicitly separated as \texttt{numerical\_approximation} and \texttt{empirical\_benchmark}): exact forward-mode automatic differentiation in Eshkol~v1.3.6 contrasting flat continuous manifolds $F_4(\alpha), F_6(\alpha)$ against rigid $F_5$, and 5- and 6-qubit statevector/Fubini--Study evaluations in Moonlab and QGTL showing elevated bipartite entanglement and Fourier dispersion on Haj{\'o}s-breaking tilings relative to cardinality-matched subgroup tiles and non-tile controls, paired with a pre-registered randomized-search benchmark yielding a clean null result (\texttt{NULL\_CONFIRMED}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The 2025--2026 Landscape of Spectral--Tiling Obstructions}
+Fifty years after Bent Fuglede formulated the spectral set conjecture~\cite{fuglede1974}---asserting that a bounded measurable set $\Omega \subset \R^d$ tiles $\R^d$ by translations if and only if $L^2(\Omega)$ admits an orthogonal basis of complex exponentials---the problem has undergone a dramatic restructuring.
+Following Terence Tao's breakthrough counterexample in dimension $d \ge 5$ via a $6$-element spectral subset of $\Z_3^5$~\cite{tao2004}, Matolcsi~\cite{matolcsi2005}, Kolountzakis and Matolcsi~\cite{kolountzakis2006tiles,kolountzakis2006hadamard}, and Farkas, Matolcsi, M{\'o}ra, and R{\'e}v{\'e}sz~\cite{farkas2006,farkas2006revesz} progressively lowered counterexamples to both directions of Fuglede's conjecture to $d = 3$, while Lev and Matolcsi~\cite{lev2022} proved the conjecture affirmatively for convex bodies in every dimension by introducing the notion of \emph{weak tiling}.
+Over finite abelian groups, the conjecture intertwines deeply with the Coven--Meyerowitz cyclotomic conditions $(T_1)$ and $(T_2)$~\cite{coven1999,laba2002}, structural integer-tiling theory~\cite{laba2022cm,laba2021t2,malikiosis2017,malikiosis2022,kiss2021pqrs}, complex and Butson Hadamard matrices~\cite{butson1962,tadej2006}, and the classical Haj{\'o}s--de~Bruijn--Sands theory of periodic versus non-periodic group factorizations~\cite{debruijn1953,sands1957,sands1962,szabo2009}.
+
+Between late 2024 and late 2026, four major developments sharpened the remaining open frontier:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Failure of the functional Coven--Meyerowitz $(T_2)$ property.} Kiss, Londner, Matolcsi, and Somlai~\cite{kiss2025functional} proved that functional tilings $f * g = \mathbf{1}_{\Z_M}$ by non-negative functions satisfying $(T_1)$ need not satisfy $(T_2)$, demonstrating that $(T_2)$ cannot be deduced by purely linear-harmonic or positive-definite functional methods alone. Their construction left open the exact minimal cyclic modulus $M^*$ at which Galois-invariant positive-definite functional $(T_1) \wedge \neg(T_2)$ counterexamples first appear.
+  \item \textbf{Failure of both directions in $\R^2$.} Zhang~\cite{zhang2026dim2} refuted both directions of Fuglede's conjecture in dimension $d = 2$ via a finite-group obstruction in $\Z_{60} \times \Z_{12}$ (order $720$), leaving dimension $d = 1$---equivalently, finite cyclic groups $\Z_N$---as the sole surviving Euclidean dimension.
+  \item \textbf{Non-spectral tiles in finite abelian $p$-groups.} Fan and Kadir~\cite{fan2026pgroups} constructed translational tiles without spectra in finite abelian $p$-groups including $\Z_4^4 \times \Z_2^2$, $\F_2^{13}$, and $\F_3^9$, complementing earlier $S \Rightarrow T$ refutations over $\F_p^4$~\cite{ferguson2020}.
+  \item \textbf{Square-free cyclic resolution.} Tan and Zhang~\cite{tan2026squarefree} proved Fuglede's conjecture for all cyclic groups $\Z_N$ of arbitrary square-free order $N$, focusing the surviving $d = 1$ conjecture squarely on cyclic groups with higher prime powers (such as $2^a 3^b$, $p^2 q^2$, and $p^3 q^2$).
+\end{enumerate}
+
+\subsection{Contributions and Overview of the Linked Frontier Chain}
+Rather than treating these phenomena in isolation, this paper maps the \emph{obstruction staircase} connecting five tightly linked thresholds across finite abelian groups (Figure~\ref{fig:atlas}B) and certifies both the general structural theorems and all explicit witnesses inside a zero-Mathlib Lean~4.35.0 formalization of $20{,}392$ individually verified theorems.
+Table~\ref{tab:frontier-chain} summarizes the linked theorems and their verification strata.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the linked spectral--tiling obstruction chain and verification strata. Exact mathematical theorems and witnesses are separated strictly from float64 numerical approximations and empirical benchmarks.}
+\label{tab:frontier-chain}
+\renewcommand{\arraystretch}{1.15}
+\footnotesize
+\begin{tabular}{@{}
+  >{\raggedright\arraybackslash}p{2.7cm}
+  >{\raggedright\arraybackslash}p{2.5cm}
+  >{\raggedright\arraybackslash}p{4.8cm}
+  >{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+\textbf{Obstruction Class} & \textbf{Sharp Threshold} & \textbf{Core Result} & \textbf{Verification Stratum} \\
+\midrule
+Exhaustive small-group Fuglede atlas & $2 \le |G| \le 18$ ($26$ groups) & $461{,}318$ normalized subsets; $7{,}008$ tiles $=$ $7{,}008$ spectral sets; $0$ Fuglede gaps & Zig \texttt{u128} exhaustive; C11+ASM oracle; $20{,}264$ Lean~4 atomic theorems \\
+Weak-tiling LP duality (Farkas) & $\Z_6$, $A=\{0,1,3\}$ & Universal integer Farkas theorem + dual $y=(2,2,-1,2,-1,-1)$ refuting all rational $w$ & C++23 exact $\Q$ simplex; Lean~4 proof (\texttt{farkas\_\allowbreak refutes\_\allowbreak weak\_tile}) \\
+Non-periodic Haj{\'o}s factorization & $|G|=32$ (all); $|G|=72$ (cyclic) & $0$ failures for $N \le 30$; exact witnesses in $\Z_8{\times}\Z_4$, $\Z_4^2{\times}\Z_2$, $\Z_{72}$, $\Z_{12}{\times}\Z_6$, $\Z_6^2{\times}\Z_2$ & Zig ($N \le 18$) + CaDiCaL UNSAT ($20..30$) + Lean~4 witnesses \\
+Fuglede $S \Rightarrow T$ via $\BH(6,3)$ & $\Z_3^4$ ($|G|=81$, $|A|=6$) & $\Z_3^3$ ($k=6$) UNSAT; explicit spectral non-tile $A \subset \Z_3^4$ + half-integral weak tile $w$ & CaDiCaL SAT + C++23 exact $\Q$ LP + C11/ASM + Lean~4 kernel \\
+Functional CM $(T_1) \wedge \neg(T_2)$ & $M^* = 144 = 2^4 \cdot 3^2$ & Strict $(T_1)$ infeasible for $1 \le M \le 143$; exact rational pair $(f,g)$ violates $(T_2)$ on both & Exact Ramanujan MILP + C++23 $\Q$ verifier + Lean~4 BST proof \\
+Fuglede $S \Rightarrow T$ via $\BH(6,4)$ & $\Z_4^4{\times}\Z_2$ ($|G|=512$) & Exhaustive $\BH(6,4)$ row scan rules out $\Z_4^3, \Z_4^4$; explicit embedding in $\Z_4^4{\times}\Z_2$ & Exhaustive solver + C11/ASM + Lean~4 kernel proof \\
+Prime-order $\BH(7,6)$ obstruction & $\Z_6^6$ ($|G|=46{,}656$) & Petrescu-type $\BH(7,6)$ unitary over $\Z[\zeta_6]$ + universal $7 \nmid 6^r$ ($\forall r \in \N$) & Rust exact cyclotomic + Lean~4 proof (\texttt{seven\_not\_\allowbreak dvd\_six\_pow}) \\
+Spectral rigidity \& quantum geometry & $F_4,F_5,F_6$; 5--6 qubits & Flat $F_4,F_6$ vs.\ rigid $F_5$; Haj{\'o}s $S(\rho)$ jump $+0.67$ to $+1.04$ bits; Exp.~2 \texttt{NULL\_CONFIRMED} & \texttt{numerical\_\allowbreak approximation} (Eshkol, Moonlab, QGTL) \& \texttt{empirical\_\allowbreak benchmark} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries and Formal Definitions}\label{sec:prelim}
+
+Let $(G, +)$ be a finite abelian group of order $N = |G|$ and exponent $m = \exp(G)$, realized explicitly as $G \cong \Z_{d_1} \times \cdots \times \Z_{d_r}$ with $m = \operatorname{lcm}(d_1,\dots,d_r)$.
+Fix the primitive root of unity $\zeta_m = e^{2\pi i / m}$.
+Identifying the Pontryagin dual $\widehat{G}$ with $G$ via the canonical non-degenerate bicharacter
+\begin{equation}\label{eq:bicharacter}
+  \langle a, b \rangle_G \;:=\; \zeta_m^{\,p(a,b)}, \qquad
+  p(a,b) \;:=\; \sum_{t=1}^{r} \frac{m}{d_t}\, a_t b_t \pmod{m},
+\end{equation}
+the discrete Fourier transform (DFT) of $f \colon G \to \C$ is $\widehat{f}(b) = \sum_{a \in G} f(a) \langle a, b \rangle_G$, and convolution is $(f * g)(x) = \sum_{a \in G} f(a) g(x - a)$.
+
+\begin{definition}[Tiling, Periodicity, Spectrum, and Weak Tiling]\label{def:core}
+Let $A \subseteq G$ be a nonempty subset of cardinality $k = |A|$ with indicator $\mathbf{1}_A$.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Translational tiling:} $A$ \emph{tiles} $G$ (written $A \oplus T = G$) if there exists $T \subseteq G$ such that $\mathbf{1}_A * \mathbf{1}_T = \mathbf{1}_G$, i.e., every $x \in G$ has a unique representation $x = a + t$ with $a \in A, t \in T$.
+  \item \emph{Periodicity and Haj{\'o}s property:} $A$ is \emph{periodic} if there exists $g \in G \setminus \{0\}$ such that $A + g = A$. The group $G$ has the \emph{Haj{\'o}s property} if in every factorization $A \oplus B = G$, at least one factor ($A$ or $B$) is periodic.
+  \item \emph{Spectrality:} $A$ is \emph{spectral} if there exists $B \subseteq G$ with $|B| = |A|$ such that the $k \times k$ character matrix $H_{A,B} := \bigl(\langle a, b \rangle_G\bigr)_{a \in A,\, b \in B}$ is a complex Hadamard matrix ($H_{A,B} H_{A,B}^* = k I_k$). Equivalently, for all distinct $b, b' \in B$, $\sum_{a \in A} \zeta_m^{p(a, b - b')} = 0$, which reduces to vanishing modulo the $m$-th cyclotomic polynomial $\Phi_m(X) \in \Z[X]$ of degree $\varphi(m)$.
+  \item \emph{Weak tiling (Lev--Matolcsi~\cite{lev2022}):} Assuming $0 \in A$, we say $A$ \emph{weakly tiles} $G$ if there exists a non-negative weight function $w \colon G \to \R_{\ge 0}$ satisfying $w(0) = 1$ (excluding the trivial uniform weight $w \equiv |A|^{-1}$ when $|A| > 1$) and $(\mathbf{1}_A * w)(x) = 1$ for all $x \in G$. Over rational weights $w = \tilde{w}/D$ with $D \in \Z_{>0}$ and $\tilde{w} \colon G \to \Z_{\ge 0}$, this becomes $\tilde{w}(0) = D$ and $\sum_{a \in A} \tilde{w}(x - a) = D$ for all $x \in G$.
+\end{enumerate}
+\end{definition}
+
+A classical observation of Lev and Matolcsi~\cite{lev2022} shows that every spectral set $A \subseteq G$ with spectrum $B$ automatically admits a weak tiling (indeed, taking $w(x) := |A|^{-2} |\widehat{\mathbf{1}_B}(x)|^2$ gives $w(0) = 1$ and $\mathbf{1}_A * w = \mathbf{1}_G$ via Parseval), and conversely weak tiling is a strictly weaker relaxation than translational tiling.
+In our Lean~4 formalization (\texttt{FugledeAtlas/Theorems/StructuralTheorems.lean}), we prove the following foundational structural theorems constructively with zero Mathlib dependencies.
+
+\begin{theorem}[Machine-Checked Structural Foundations]\label{thm:structural}
+For every finite abelian group $(G, +)$ of order $N$ with verified group law and every subset $A \subseteq G$:
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Universal divisibility (\texttt{tile\_card\_mul}, \texttt{tile\_card\_dvd}):} If $A \oplus T = G$, then $|A| \cdot |T| = N$ and hence $|A| \mid N$. In particular, any spectral set $A \subseteq G$ with $|A| \nmid |G|$ immediately refutes the $S \Rightarrow T$ direction of Fuglede's conjecture in $G$ (\texttt{non\_dvd\_\allowbreak spectral\_\allowbreak refutes\_\allowbreak fuglede}) and in every product $G \times H$ whose order satisfies $|A| \nmid |G|\,|H|$ (\texttt{product\_\allowbreak lift\_\allowbreak non\_dvd}).
+  \item \emph{Constructive integer Farkas duality (\texttt{farkas\_refutes\_weak\_tile}):} Suppose there exists an integer vector $y \colon G \to \Z$ satisfying
+  \begin{equation}\label{eq:farkas}
+    \forall d \in G \setminus \{0\},\quad \sum_{a \in A} y(d + a) \;\ge\; 0,
+    \qquad\text{and}\qquad
+    \sum_{x \in G \setminus A} y(x) \;<\; 0.
+  \end{equation}
+  Then there exists \emph{no} positive integer denominator $D > 0$ and non-negative integer vector $\tilde{w} \colon G \to \Z_{\ge 0}$ satisfying $\tilde{w}(0) = D$ and $\sum_{a \in A} \tilde{w}(x - a) = D$ for all $x \in G$; i.e., $A$ admits no rational weak tiling of $G$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+For (1), the bijection $(a,t) \mapsto a + t$ yields $\sum_{x \in G} |\{(a,t) \in A \times T : a + t = x\}| = |A|\,|T|$; because each fiber has cardinality $1$ by tiling, $|A|\,|T| = N$.
+For (2), assume $\tilde{w}(0) = D > 0$ and $\sum_{a \in A} \tilde{w}(x - a) = D$ for every $x \in G$ with $\tilde{w} \ge 0$. Separating the $x - a = 0$ term (which equals $D \cdot \mathbf{1}_A(x)$) leaves $\sum_{a \in A,\, x \neq a} \tilde{w}(x - a) = D\bigl(1 - \mathbf{1}_A(x)\bigr)$. Multiplying by $y(x)$ and summing over $x \in G$ yields
+\[
+  D \sum_{x \in G \setminus A} y(x)
+  \;=\; \sum_{x \in G} y(x) \sum_{\substack{a \in A \\ x - a \neq 0}} \tilde{w}(x - a)
+  \;=\; \sum_{d \in G \setminus \{0\}} \tilde{w}(d) \sum_{a \in A} y(d + a)
+  \;\ge\; 0,
+\]
+contradicting $D > 0$ and $\sum_{x \in G \setminus A} y(x) < 0$. The full reindexing identity is checked by the Lean~4.35.0 kernel via finite double-sum transposition without invoking Mathlib or real analysis.
+\end{proof}
+
+\section{Sharp Minimal Functional Coven--Meyerowitz Threshold (\texorpdfstring{$M^* = 144$}{M* = 144})}\label{sec:functional-t2}
+
+\subsection{Galois-Invariant Positive-Definite Functional Tilings}
+Let $f, g \colon \Z_M \to [0,1]$ be functions on the cyclic group $\Z_M$ satisfying $f(0) = g(0) = 1$ and $(f * g)(x) = 1$ for every $x \in \Z_M$.
+Following Kiss, Londner, Matolcsi, and Somlai~\cite{kiss2025functional}, we study \emph{positive-definite} (pd) functional tilings, meaning $\widehat{f}(k) \ge 0$ and $\widehat{g}(k) \ge 0$ for every $k \in \Z_M$, under \emph{Galois invariance} ($f(x)$ depends only on $e = \gcdop(x, M)$).
+Under Galois invariance, the DFT reduces identically to the integer Ramanujan-sum matrix: for each divisor $d \mid M$ (character order $d$, frequency $M/d$),
+\begin{equation}\label{eq:ramanujan}
+  \widehat{f}\!\left(\frac{M}{d}\right) \;=\; \sum_{e \mid M} f(e)\, c_{M/e}\!\left(\frac{M}{d}\right),
+  \qquad
+  c_q(k) \;:=\; \mu\!\left(\frac{q}{\gcdop(q,k)}\right) \frac{\varphi(q)}{\varphi\!\left(q/\gcdop(q,k)\right)}.
+\end{equation}
+Let $S_f := \{p^\alpha \mid M : p \text{ prime},\, \alpha \ge 1,\, \widehat{f}(M/p^\alpha) = 0\}$ denote the prime-power zero set of $\widehat{f}$, and define $S_g$ analogously.
+The functional Coven--Meyerowitz conditions are:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Condition $(T_1)$:} $\sum_{x \in \Z_M} f(x) = \widehat{f}(0) = \prod_{q \in S_f} p_q$, where $p_q$ is the prime base of $q = p_q^{\alpha_q}$ (and similarly for $g$); we call $(T_1)$ \emph{strict} when $\widehat{f}(M/q) > 0$ for every prime power $q \mid M$ with $q \notin S_f$.
+  \item \textbf{Condition $(T_2)$:} For every subset $\{q_1,\dots,q_s\} \subseteq S_f$ of prime powers with pairwise distinct prime bases, $\widehat{f}\!\left(M / (q_1 \cdots q_s)\right) = 0$.
+\end{itemize}
+Because $f * g = \mathbf{1}_{\Z_M}$ is equivalent in Fourier space to $\widehat{f}(0)\widehat{g}(0) = M$ and $\widehat{f}(k)\widehat{g}(k) = 0$ for all $k \not\equiv 0 \pmod M$, the prime-power sets $S_f$ and $S_g$ partition all prime powers dividing $M$ whenever strict $(T_1)$ holds on both factors, and $\widehat{f}(M/d) \cdot \widehat{g}(M/d) = 0$ for all $d > 1$.
+
+\subsection{Exhaustive Sweep over \texorpdfstring{$1 \le M \le 150$}{1 <= M <= 150} and the Sharp Witness at \texorpdfstring{$M^* = 144$}{M* = 144}}
+To determine the exact minimal cyclic modulus $M^*$ admitting a Galois-invariant positive-definite functional tiling satisfying strict $(T_1)$ while violating $(T_2)$, we formulated an exact mixed-integer linear program over the divisor lattice $\mathcal{D}(M)$ for every integer $1 \le M \le 150$.
+For every candidate partition of prime powers dividing $M$ and every composite product $s = q_1 \cdots q_r$ ($q_i \in S_f$ of distinct primes), the solver maximizes the simultaneous strict-positivity margin $\varepsilon > 0$ subject to $0 \le f(e), g(e) \le 1$, $f(0) = g(0) = 1$, $f(e) = 0$ or $g(e) = 0$ on complement Fourier patterns, $\widehat{f}(M/d), \widehat{g}(M/d) \ge 0$, $\widehat{f}(M/q) = 0$ ($q \in S_f$), $\widehat{f}(M/q) \ge \varepsilon$ ($q \notin S_f$), $\widehat{f}(M/d)\widehat{g}(M/d) = 0$ ($d > 1$), and $\widehat{f}(M/s) \ge \varepsilon$.
+We tested both the \emph{two-sided} strict $(T_1)$ requirement and the weaker \emph{one-sided} requirement ($f$ satisfies strict $(T_1)$, $g$ arbitrary pd complement).
+
+\begin{theorem}[Sharp Minimal Functional $(T_1) \wedge \neg(T_2)$ Order]\label{thm:m144}
+Among all cyclic moduli $1 \le M \le 150$:
+\begin{enumerate}[leftmargin=2em]
+  \item For every $1 \le M \le 143$, no Galois-invariant positive-definite functional tiling $(f, g)$ on $\Z_M$ satisfies strict $(T_1)$ on $f$ (nor on both $f$ and $g$) while violating $(T_2)$.
+  \item At $M^* = 144 = 2^4 \cdot 3^2$, the explicit rational Galois-invariant functions $f, g \colon \Z_{144} \to [0,1]$ tabulated in Table~\ref{tab:m144} (with $10f(x) \in \Z_{\ge 0}$ and $24g(x) \in \Z_{\ge 0}$) satisfy:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+    \item $f(0) = g(0) = 1$, $0 \le f(x), g(x) \le 1$, and disjoint spatial support away from $0$ ($f(x) g(x) = 0$ for all $1 \le x \le 143$);
+    \item exact functional tiling $(f * g)(x) = 1$ for all $x \in \Z_{144}$;
+    \item positive-definiteness $\widehat{f}(k) \ge 0$, $\widehat{g}(k) \ge 0$ and Fourier orthogonality $\widehat{f}(k)\widehat{g}(k) = 0$ for all $1 \le k \le 143$;
+    \item strict $(T_1)$ on \emph{both} factors, with $S_f = \{4, 8, 9\}$ ($\sum f = 2 \cdot 2 \cdot 3 = 12$) and $S_g = \{2, 3, 16\}$ ($\sum g = 2 \cdot 3 \cdot 2 = 12$);
+    \item simultaneous $(T_2)$ violations on \emph{both} factors:
+    \[
+      \widehat{f}\!\left(\frac{144}{36}\right) = \widehat{f}(4) = \frac{12}{5} > 0, \qquad
+      \widehat{f}\!\left(\frac{144}{72}\right) = \widehat{f}(2) = \frac{6}{5} > 0, \qquad
+      \widehat{g}\!\left(\frac{144}{6}\right) = \widehat{g}(24) = 6 > 0,
+    \]
+    where $36 = 4 \cdot 9$ and $72 = 8 \cdot 9$ are products of coprime elements of $S_f$, and $6 = 2 \cdot 3$ is a product of coprime elements of $S_g$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational Galois-invariant functional tiling $(f,g)$ at the sharp minimal order $M^* = 144 = 2^4 \cdot 3^2$. Here $e = \gcdop(x, 144)$ indexes spatial orbits of size $\varphi(144/e)$, and $d \mid 144$ indexes character order (frequency $144/d$). Boldface entries mark the three simultaneous $(T_2)$ violations.}
+\label{tab:m144}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.6pt}
+\scriptsize
+\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
+\toprule
+Divisor $e$ or $d$ & $1$ & $2$ & $3$ & $4$ & $6$ & $8$ & $9$ & $12$ & $16$ & $18$ & $24$ & $36$ & $48$ & $72$ & $144$ \\
+\midrule
+Orbit $\varphi(144/e)$ & $48$ & $24$ & $16$ & $12$ & $8$ & $6$ & $8$ & $4$ & $6$ & $4$ & $2$ & $2$ & $2$ & $1$ & $1$ \\
+$10\,f(e)$ & $0$ & $1$ & $1$ & $2$ & $3$ & $0$ & $1$ & $0$ & $0$ & $0$ & $0$ & $0$ & $4$ & $6$ & $10$ \\
+$24\,g(e)$ & $3$ & $0$ & $0$ & $0$ & $0$ & $4$ & $0$ & $2$ & $4$ & $6$ & $12$ & $8$ & $0$ & $0$ & $24$ \\
+\midrule
+$\widehat{f}(144/d)$ & $12$ & $\tfrac{36}{5}$ & $\tfrac{24}{5}$ & $0$ & $0$ & $0$ & $0$ & $0$ & $\tfrac{6}{5}$ & $0$ & $\tfrac{18}{5}$ & $\mathbf{\tfrac{12}{5}}$ & $\tfrac{6}{5}$ & $\mathbf{\tfrac{6}{5}}$ & $0$ \\
+$\widehat{g}(144/d)$ & $12$ & $0$ & $0$ & $4$ & $\mathbf{6}$ & $3$ & $2$ & $1$ & $0$ & $2$ & $0$ & $0$ & $0$ & $0$ & $\tfrac{3}{2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Arithmetic significance and Lean~4 certification]
+Notice why $M^* = 144 = 2^4 \cdot 3^2$ is arithmetically tight: to break $(T_2)$ under strict $(T_1)$ with only two primes $p = 2, q = 3$, one factor needs at least two distinct powers of $2$ interleaved with powers of $3$ so that $S_f$ and $S_g$ both contain coprime prime-power pairs ($S_f = \{4,8,9\}$, $S_g = \{2,3,16\}$), forcing $2^4 \cdot 3^2 = 144$ (whereas $72 = 2^3 \cdot 3^2$ and $108 = 2^2 \cdot 3^3$ are strictly infeasible).
+Every identity in Theorem~\ref{thm:m144}(2) was independently verified by our C++23 exact arbitrary-precision rational arithmetic engine (\texttt{engines/\allowbreak cpp\_lp\_farkas/\allowbreak farkas\_lp.cpp}) and formally proved in Lean~4.35.0 (\texttt{FugledeAtlas/\allowbreak Witnesses/\allowbreak FunctionalT2\_M144.lean}) via a balanced depth-$8$ binary lookup tree over the exact scaled integers $10f$, $24g$, and $240(f*g)$, compiling in $4.2\,\mathrm{s}$ with zero custom axioms (\texttt{m144\_f\_strict\_T1}, \texttt{m144\_g\_strict\_T1}, and \texttt{m144\_both\_\allowbreak violate\_T2} depend on \emph{zero} axioms \texttt{[]}, and \texttt{m144\_conv\_\allowbreak exact\_all\_144} depends strictly on \texttt{[propext, Quot.sound]}).
+Figure~\ref{fig:m144} displays both the disjoint spatial orbits and the exact Ramanujan-sum spectra.
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_functional_t2_m144.pdf}
+  \caption{The sharp minimal-order functional Coven--Meyerowitz counterexample at $M^* = 144 = 2^4 \cdot 3^2$. \textbf{(A)} Spatial orbit profiles of $f$ ($10f \in \Z_{\ge 0}$) and $g$ ($24g \in \Z_{\ge 0}$), showing disjoint support away from $e = 144$ ($x = 0$). \textbf{(B)} Exact rational Ramanujan-sum DFT values confirming strict $(T_1)$ on both factors ($S_f = \{4,8,9\}$, $S_g = \{2,3,16\}$) alongside simultaneous $(T_2)$ violations at $\widehat{g}(6) = 6$, $\widehat{f}(36) = 12/5$, and $\widehat{f}(72) = 6/5$.}
+  \label{fig:m144}
+\end{figure}
+
+\section{Minimal Abelian Embeddings of Butson Hadamard Obstructions}\label{sec:butson}
+
+Complex Hadamard matrices of Butson type $\BH(k, q)$---that is, $k \times k$ unitary-up-to-scale matrices with entries in $\{\zeta_q^0, \dots, \zeta_q^{q-1}\}$---drive the $S \Rightarrow T$ refutations of Fuglede's conjecture whenever a dephased $\BH(k, q)$ matrix embeds as the bicharacter submatrix $H_{A,B}$ of a finite abelian group $G$ of exponent $q$ with $k \nmid |G|$~\cite{tao2004,matolcsi2005,kolountzakis2006hadamard}.
+We resolve the exact minimal abelian embedding groups for the three fundamental small prime-power and composite obstructions $\BH(6,3)$, $\BH(6,4)$, and $\BH(7,6)$.
+
+\begin{theorem}[Sharp Minimal $\BH(6,3)$ and $\BH(6,4)$ Embeddings and $\BH(7,6)$]\label{thm:butson}
+\leavevmode
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Sharp rank $4$ for $\BH(6,3)$ and half-integral weak tiling:}
+  No $6$-element spectral subset exists in $\Z_3^3$ (order $27$; CaDiCaL SAT \texttt{UNSAT}).
+  In $\Z_3^4$ (order $81$, $6 \nmid 81$), the pair $(A, B)$ with coordinate indices
+  \begin{align*}
+    A &= \{(0,0,0,0), (0,0,0,1), (0,1,0,2), (0,2,1,1), (1,0,0,1), (2,0,2,1)\},\\
+    B &= \{(0,0,0,0), (0,1,2,1), (1,0,0,2), (1,0,2,1), (2,1,0,2), (2,1,2,0)\},
+  \end{align*}
+  with flat indices $A = \{0,1,11,22,28,61\}$ and $B = \{0,16,29,34,65,69\}$, induces an exact $\BH(6,3)$ matrix (Figure~\ref{fig:butson}A), refuting $S \Rightarrow T$ in $\Z_3^4$.
+  Moreover, $A$ admits an explicit exact half-integral Lev--Matolcsi weak-tiling complement $w \in \{0, \tfrac{1}{2}, 1\}^{81}$ supported on $21$ elements ($6$ entries equal to $1$ and $15$ entries equal to $\tfrac{1}{2}$, summing to $27/2 = 81/6$).
+  \item \textbf{Sharp minimal $\Z_4$-module for $\BH(6,4)$:}
+  Exhaustive enumeration over all three canonical dephased first-row multisets of $\BH(6,4)$ proves that no $6$-element spectral subset exists in $\Z_4^2$, $\Z_4^2 \times \Z_2$, $\Z_4^2 \times \Z_2^2$, $\Z_4^3$ (order $64$), $\Z_4^4$ (order $256$), $\Z_8 \times \Z_4$, $\Z_9 \times \Z_3$, or $\Z_{15} \times \Z_3$.
+  The unique minimal $\Z_4$-module admitting a dephased $\BH(6,4)$ embedding is $\Z_4^4 \times \Z_2$ (order $512$, $6 \nmid 512$), realized explicitly by
+  \begin{align*}
+    A &= \{(0,0,0,0,0), (1,0,0,0,0), (0,1,0,0,0), (0,0,1,0,0), (0,0,0,1,0), (1,1,1,1,1)\},\\
+    B &= \{(0,0,0,0,0), (0,1,2,2,1), (2,0,2,3,1), (2,2,1,0,1), (1,3,3,1,1), (3,2,0,2,1)\}
+  \end{align*}
+  (flat indices $A = \{0, 128, 32, 8, 2, 171\}$, $B = \{0, 53, 279, 329, 251, 453\}$).
+  \item \textbf{Prime-cardinality Petrescu-type $\BH(7,6)$ obstruction:}
+  Over $\Z[\zeta_6]$ (modulo $\Phi_6(X) = X^2 - X + 1$), the explicit $7 \times 7$ exponent matrix
+  \[
+    E_7 \;=\;
+    \begin{pmatrix}
+      0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+      0 & 0 & 0 & 2 & 3 & 3 & 4 \\
+      0 & 1 & 3 & 5 & 0 & 3 & 3 \\
+      0 & 2 & 5 & 4 & 3 & 0 & 2 \\
+      0 & 3 & 4 & 2 & 5 & 2 & 0 \\
+      0 & 4 & 2 & 0 & 3 & 4 & 1 \\
+      0 & 4 & 2 & 3 & 1 & 0 & 4
+    \end{pmatrix} \pmod{6}
+  \]
+  defines an exact $\BH(7,6)$ matrix embedding into $\Z_6^6$ ($|G| = 46{,}656$). Because $7 \nmid 6^r$ for every $r \in \N$ (proved by induction in Lean~4, \texttt{seven\_not\_dvd\_six\_pow}), this spectral set of prime cardinality $7$ cannot tile $\Z_6^r$ for any rank $r \ge 6$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Relation to Matolcsi's $\R^4$ construction and the Fan--Kadir 2026 $p$-group frontier]
+The appearance of the extra $\Z_2$ summand in $\Z_4^4 \times \Z_2$ reflects the parity structure of dephased $\BH(6,4)$ matrices over $\Z_4$: our exhaustive enumeration over all three canonical $\BH(6,4)$ first-row profiles (with $A$ normalized to $0 \in A$ and $B$ normalized to $0 \in B$) confirms that no $6$-element $\BH(6,4)$ bicharacter embedding exists inside $\Z_4^3$ (order $64$) or $\Z_4^4$ (order $256$), whereas adjoining a single $\Z_2$ factor yields the exact embedding in $\Z_4^4 \times \Z_2$ (order $512$). By comparison, Matolcsi~\cite{matolcsi2005} lifted a $\BH(6,4)$-type spectral set from finite groups into $\R^4$ to disprove $S \Rightarrow T$ in dimension $4$, and Fan and Kadir~\cite{fan2026pgroups} recently constructed non-spectral tiles ($T \Rightarrow S$ failures) in $\Z_4^4 \times \Z_2^2$ (order $1024$), directly adjacent in group rank to our $S \Rightarrow T$ witness in $\Z_4^4 \times \Z_2$.
+All three witnesses in Theorem~\ref{thm:butson} are formally proved in Lean~4.35.0 (\texttt{FugledeAtlas/Witnesses/SpectralNonTiles.lean}) and cross-checked by both our C11+x86-64 Assembly oracle and our C++23 exact rational simplex verifier.
+\end{remark}
+
+\section{Exhaustive Small-Group Atlas, Haj{\'o}s Thresholds, and Farkas Refutation}\label{sec:atlas-hajos}
+
+\subsection{Complete 26-Group Classification (\texorpdfstring{$2 \le |G| \le 18$}{2 <= |G| <= 18})}
+Using a bit-parallel \texttt{u128} backtracking engine in Zig~0.17.0 (\texttt{engines/zig\_tiler/src/main.zig}), we exhaustively enumerated every normalized subset ($0 \in A$, $|A| \ge 1$) across all $26$ finite abelian groups of order $2 \le N \le 18$.
+For each subset $A$, the engine determined exact tiling status ($A \oplus T = G$), periodicity of $A$ and of every complementary tile $T$, and exact spectrality via cyclotomic-ring orthogonality ($\bmod\ \Phi_m(X)$) plus maximum-clique search on the character orthogonality graph.
+
+\begin{theorem}[Exhaustive Small-Group Fuglede and Haj{\'o}s Atlas]\label{thm:zig-atlas}
+Across all $26$ finite abelian groups $G$ of order $2 \le |G| \le 18$ ($461{,}318$ normalized subsets total):
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Exact Fuglede equivalence:} Every group exhibits exact coincidence between tiles and spectral sets ($7{,}008$ tiles $=$ $7{,}008$ spectral sets; $0$ tiles without spectra; $0$ spectral non-tiles).
+  \item \textbf{Exact Haj{\'o}s property:} Zero factorizations $A \oplus B = G$ have both $A$ and $B$ non-periodic.
+  \item \textbf{Full machine-checked certification:} All $7{,}008$ tiles ($14{,}016$ individual tiling $+$ spectrality theorems across \texttt{TileSpec\_01..08.lean}) and all $6{,}248$ normalized non-tiles of order $N \le 12$ ($4{,}906$ divisibility obstructions, $1{,}274$ zero-set cardinality obstructions, and $68$ structurally recursive clique-nonexistence proofs in \texttt{NonTile\_01..04.lean}) are individually verified inside the Lean~4.35.0 kernel ($20{,}264$ atomic atlas theorems in total).
+\end{enumerate}
+\end{theorem}
+
+Figure~\ref{fig:atlas}A displays the full periodic/non-periodic decomposition across all $26$ groups (from $\Z_2$ up to $\Z_2^4$ with $1{,}867$ tiles and $\Z_6 \times \Z_3$ with $1{,}291$ tiles).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_abelian_tiling_atlas.pdf}
+  \caption{\textbf{(A)} Exhaustive classification of all $26$ finite abelian groups of order $2 \le |G| \le 18$ ($461{,}318$ normalized subsets; $7{,}008$ tiles $=$ $7{,}008$ spectral sets; $0$ Fuglede gaps; $0$ both-non-periodic factorizations). \textbf{(B)} The linked sharp minimal group-order staircase across all five obstruction regimes proved in this paper.}
+  \label{fig:atlas}
+\end{figure}
+
+\subsection{Sharp Minimal Non-Haj{\'o}s Orders: \texorpdfstring{$|G|=32$}{|G| = 32} (All Abelian) and \texorpdfstring{$|G|=72$}{|G| = 72} (Cyclic)}
+Extending beyond $N = 18$ with CaDiCaL SAT, we tested every composite abelian group of order $20, 24, 27, 28, 30$ for factorizations $A \oplus B = G$ in which neither $A$ nor $B$ is periodic (prime orders $19, 23, 29, 31$ and orders $pq$ or $p^2$ cannot fail Haj{\'o}s by Sands's classification~\cite{sands1957,sands1962,szabo2009}). Every group of order $\le 30$ returned \texttt{UNSAT}.
+
+\begin{theorem}[Sharp Minimal Non-Haj{\'o}s Thresholds and Farkas Refutation]\label{thm:hajos}
+\leavevmode
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Minimal abelian non-Haj{\'o}s order ($N^* = 32$):} No finite abelian group of order $|G| < 32$ admits a factorization $A \oplus B = G$ with both $A$ and $B$ non-periodic. At $|G| = 32$, both $\Z_8 \times \Z_4$ and $\Z_4^2 \times \Z_2$ admit explicit non-periodic factorizations:
+  \begin{align*}
+    \Z_8 \times \Z_4:\quad A &= \{0, 1, 9, 10\},\quad B = \{0, 11, 12, 14, 18, 25, 29, 31\},\\
+    \Z_4^2 \times \Z_2:\quad A &= \{0, 4, 7, 8, 18, 19, 22, 28\},\quad B = \{0, 6, 25, 27\}.
+  \end{align*}
+  \item \textbf{Minimal cyclic non-Haj{\'o}s order ($N^*_{\mathrm{cyc}} = 72$, de~Bruijn~\cite{debruijn1953}):} In $\Z_{72}$, the explicit factorization
+  \[
+    A = \{0, 2, 18, 40, 56, 58\}, \qquad B = \{0, 20, 23, 24, 29, 35, 44, 48, 59, 65, 68, 71\}
+  \]
+  tiles $\Z_{72}$ with both $A$ and $B$ strictly non-periodic, alongside companion non-periodic witnesses in $\Z_4^2 \times \Z_2^2$ ($|G|=64$), $\Z_{12} \times \Z_6$ ($|G|=72$), and $\Z_6^2 \times \Z_2$ ($|G|=72$).
+  \item \textbf{Constructive weak-tiling refutation on $\Z_6$:} For $A = \{0, 1, 3\} \subset \Z_6$, the explicit integer dual vector $y = (2, 2, -1, 2, -1, -1)$ satisfies $\sum_{a \in A} y(d + a) \in \{0, 3\} \ge 0$ for every nonzero $d \in \Z_6 \setminus \{0\}$ while $\sum_{x \in \Z_6 \setminus A} y(x) = y(2) + y(4) + y(5) = -3 < 0$. By Theorem~\ref{thm:structural}(2), $A$ admits no rational weak tiling of $\Z_6$ (\texttt{z6\_013\_not\_weak\_tile}).
+\end{enumerate}
+\end{theorem}
+
+All six non-periodic Haj{\'o}s witnesses and the $\Z_6$ Farkas refutation are certified in Lean~4.35.0 (\texttt{HajosNonPeriodic.lean} and \texttt{SpectralNonTiles.lean}) and cross-checked by our C11+Assembly oracle and C++23 exact rational simplex engine.
+
+\section{Pre-Registered Polyglot Numerical \& Quantum Geometry Studies}\label{sec:quantum}
+
+In strict compliance with our pre-registration protocol (\texttt{PREREGISTRATION.md}), every result in this section is tagged \texttt{numerical\_\allowbreak approximation} (float64 evaluations) or \texttt{empirical\_\allowbreak benchmark} (randomized search) and is kept strictly separate from the exact kernel-checked theorems of Sections~\ref{sec:prelim}--\ref{sec:atlas-hajos}.
+
+\subsection{Exact Forward-Mode Automatic Differentiation of Hadamard Deformation Rigidity (Eshkol~v1.3.6)}
+Complex Hadamard matrices of small order exhibit a sharp dichotomy between continuous parameter families ($F_4(\alpha)$ of dimension $1$, $F_6(\alpha)$ of dimension $2$) and isolated rigid points such as the Fourier matrix $F_5$ (defect $0$; Tadej--{\.Z}yczkowski~\cite{tadej2006}).
+To probe this spectral deformation geometry directly, we implemented an exact forward-mode dual-number automatic differentiation engine in Eshkol~v1.3.6-evolve (\texttt{engines/\allowbreak eshkol/\allowbreak butson\_\allowbreak defect\_\allowbreak autodiff.esk}) evaluating the Frobenius unitarity defect
+\[
+  E(\alpha) \;:=\; \sum_{j \neq k} \bigl|\langle r_j(\alpha), r_k(\alpha) \rangle\bigr|^2
+  \qquad\text{and its exact derivative}\qquad
+  \frac{dE}{d\alpha}(\alpha)
+\]
+for single-entry phase perturbations of $F_5$ alongside the classical affine families $F_4(\alpha)$ and $F_6(\alpha)$, plus an exact integer verification of all $15$ off-diagonal row pairs of our $\Z_3^4$ $\BH(6,3)$ witness (\texttt{ESHKOL\_Z3\_4\_\allowbreak BH63\_\allowbreak EXACT\_15\_PAIRS=1}).
+As plotted in Figure~\ref{fig:butson}B, Eshkol's forward-AD evaluates $E_{F_4}(\alpha), E_{F_6}(\alpha) < 10^{-29}$ and $|dE/d\alpha| < 10^{-30}$ across $\alpha \in \{0, 0.35, 0.75, 1.20\}$, confirming flat zero-defect spectral manifolds, whereas perturbing entry $(1,1)$ of $F_5$ matches the exact analytical law $E_{F_5}(\alpha) = 16\sin^2(\alpha/2)$ and $dE_{F_5}/d\alpha = 8\sin(\alpha)$ to machine precision ($E(1.20) = 5.101138$, $dE/d\alpha = 7.456313$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_butson_eshkol_defect.pdf}
+  \caption{\textbf{(A)} Exact $\bmod\ 3$ phase-exponent matrix $E_3$ of our minimal $\Z_3^4$ ($|G|=81$) $\BH(6,3)$ spectral non-tile ($|A|=|B|=6$, $6 \nmid 81$). \textbf{(B)} Eshkol~v1.3.6 forward-mode automatic differentiation (\texttt{numerical\_\allowbreak approximation}) contrasting the isolated rigid $F_5$ unitarity defect $E(\alpha) = 16\sin^2(\alpha/2)$ and exact AD derivative $dE/d\alpha = 8\sin(\alpha)$ against the flat continuous manifolds $F_4(\alpha)$ and $F_6(\alpha)$ ($E < 10^{-29}$).}
+  \label{fig:butson}
+\end{figure}
+
+\subsection{Pre-Registered Experiment 1: Quantum Entanglement and Fubini--Study Geometry of Haj{\'o}s-Breaking Tilings (Moonlab + QGTL)}
+For any subset $A \subseteq G$ of a $2^n$-element abelian group ($n \in \{5,6\}$ qubits), define the normalized uniform subset state $|\psi_A\rangle := |A|^{-1/2} \sum_{x \in A} |x\rangle \in (\C^2)^{\otimes n}$.
+Prior to executing any quantum simulation, we pre-registered three quantitative hypotheses (\texttt{H1a}, \texttt{H1b}, \texttt{H1c}) across $7$ cardinality-matched ($|A|=8$) 5-qubit ($|G|=32$) and 6-qubit ($|G|=64$) arms evaluated in the Tsotchke Moonlab simulator (\texttt{libquantumsim.dll}) and the Quantum Geometric Tensor Library (QGTL; Provost--Vall{\'e}e~\cite{provost1980}):
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{H1a (Bipartite entanglement jump):} Haj{\'o}s-breaking non-periodic tiles exhibit strictly larger bipartite von~Neumann entanglement entropy $S(\rho_L)$ across the register bipartition than cardinality-matched subgroup tiles and non-tile controls.
+  \item \textbf{H1b (Momentum-space dispersion):} Under the group Fourier transform $\mathcal{F}_G$, Haj{\'o}s-breaking tiles exhibit strictly larger momentum Shannon entropy $H_1(\mathcal{F}_G |\psi_A\rangle)$ than subgroup tiles.
+  \item \textbf{H1c (Non-degenerate quantum geometry):} Under a two-parameter phase-shift deformation $|\psi_A(\theta_1,\theta_2)\rangle$, the QGTL Fubini--Study metric tensor $g_{\mu\nu}$ and Berry curvature $\Omega_{12}$ at $(\theta_1,\theta_2) = (\pi/2,\pi/2)$ satisfy $\tr(g) > 0$, $\det(g) > 0$, and $|\Omega_{12}| > 0$ across all arms.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Pre-registered Moonlab (\texttt{libquantumsim.dll}) and QGTL results (float64 \texttt{numerical\_approximation}) across all $7$ matched $|A|=8$ arms ($5$ and $6$ qubits).}
+\label{tab:moonlab}
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Arm} & \textbf{Regime} & \textbf{Qubits} & $S(\rho_L)$ [bits] & $H_1$ (QFT) [bits] & $\tr(g)$ & $|\Omega_{12}|$ \\
+\midrule
+$\Z_4^2{\times}\Z_2$ Subgroup & Periodic subgroup tile & $5$ & $0.9372$ & $2.0000$ & $0.4219$ & $0.3750$ \\
+$\Z_4^2{\times}\Z_2$ Haj{\'o}s & Minimal non-periodic tile & $5$ & $\mathbf{1.6119}$ & $\mathbf{3.5000}$ & $0.4219$ & $0.3750$ \\
+$\Z_8{\times}\Z_4$ Haj{\'o}s & Minimal non-periodic tile & $5$ & $\mathbf{1.6086}$ & $\mathbf{3.5000}$ & $0.4131$ & $0.3438$ \\
+$\Z_4^2{\times}\Z_2$ Non-Tile & Matched non-tile control & $5$ & $0.8873$ & $3.2402$ & $0.4177$ & $0.3594$ \\
+\midrule
+$\Z_4^2{\times}\Z_2^2$ Subgroup & Periodic subgroup tile & $6$ & $0.8113$ & $2.2169$ & $0.2617$ & $0.1875$ \\
+$\Z_4^2{\times}\Z_2^2$ Haj{\'o}s & Non-periodic tile & $6$ & $\mathbf{1.7545}$ & $\mathbf{3.0919}$ & $0.2568$ & $0.1797$ \\
+$\Z_4^3$ Nonper Tile & Non-periodic spectral tile & $6$ & $\mathbf{1.8560}$ & $\mathbf{3.3541}$ & $0.2803$ & $0.2188$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:moonlab} and Figure~\ref{fig:moonlab} show that all three pre-registered hypotheses (\texttt{H1a}, \texttt{H1b}, \texttt{H1c}) are confirmed cleanly.
+Crucially, the 5-qubit matched non-tile control ($\Z_4^2 \times \Z_2$, $|A|=8$) exhibits \emph{lower} bipartite entanglement ($S = 0.8873$ bits) than even the subgroup tile ($0.9372$ bits), whereas both minimal order-32 Haj{\'o}s-breaking tiles jump sharply to $S = 1.6119$ and $1.6086$ bits ($+0.67$ bits), and the 6-qubit non-periodic tiles jump by $+0.94$ to $+1.04$ bits ($0.8113 \to 1.7545, 1.8560$ bits).
+This rules out generic set disorder as the driver: the entanglement elevation is specifically tied to the algebraic obstruction preventing periodic coset factorization across qubit subsystems.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_moonlab_qgtl_quantum.pdf}
+  \caption{Pre-registered Moonlab and QGTL quantum geometry study (float64 \texttt{numerical\_\allowbreak approximation}; $7$ matched $|A|=8$ arms). \textbf{(A)} Bipartite von~Neumann entanglement entropy $S(\rho_L)$ and group-QFT Shannon entropy $H_1$, showing the $+0.67$ to $+1.04$ bit entanglement jump specific to Haj{\'o}s-breaking factorizations relative to subgroup tiles and non-tile controls (\texttt{H1a}, \texttt{H1b}). \textbf{(B)} Non-degenerate QGTL Fubini--Study metric trace $\tr(g)$ and Berry curvature $|\Omega_{12}|$ at $(\pi/2,\pi/2)$ (\texttt{H1c}).}
+  \label{fig:moonlab}
+\end{figure}
+
+\subsection{Pre-Registered Experiment 2: Randomized Search Entropy Source Benchmark (\texttt{NULL\_CONFIRMED})}
+To test whether high-entropy cryptographic/quantum-style random streams (\texttt{os.urandom} CSPRNG) improve stochastic Metropolis--Hastings discovery of non-periodic factorizations in $\Z_8 \times \Z_4$ over a deterministic pseudorandom generator (\texttt{SplitMix64}), we pre-registered $N = 40$ paired trials with a cap of $25{,}000$ moves per trial, evaluated by two-sided paired permutation tests on both raw and $\log(1+x)$ step counts with Holm--Bonferroni correction and bootstrap $95\%$ confidence intervals (\texttt{engines/\allowbreak quantum\_tsotchke/\allowbreak qrng\_tiling\_\allowbreak benchmark.py}).
+Within the $25{,}000$-step budget, CSPRNG solved $0/40$ instances (mean $25{,}000.0$, median $25{,}000$) and SplitMix64 solved $1/40$ (trial~30 at $4{,}180$ steps; mean $24{,}479.5$, median $25{,}000$), yielding $p_{\mathrm{Holm,raw}} = 1.0000$, $p_{\mathrm{Holm,log1p}} = 1.0000$, Cliff's $\delta = 0.0250$, and Cohen's $d = 0.1581$.
+We report this pre-registered experiment honestly as \textbf{\texttt{NULL\_CONFIRMED}} (noting heavy right-censoring at the $25{,}000$-step cap): unstructured Metropolis local search is exponentially outperformed by exact CDCL SAT (CaDiCaL solves $\Z_8 \times \Z_4$ in milliseconds), regardless of entropy source.
+
+\section{Zero-Mathlib Lean 4.35.0 Formalization and Polyglot Cross-Verification}\label{sec:verification}
+
+\subsection{Lean 4.35.0 Architecture and Multi-Kernel Audit}
+Our formal library (\texttt{lean/}) comprises $26$ Lean~4.35.0 files totaling $22{,}257$ lines and \textbf{20,392 individually kernel-verified theorems}, built strictly on Lean~4 \texttt{Init} with \emph{zero} Mathlib dependency, \emph{zero} \texttt{sorry}, \emph{zero} \texttt{admit}, \emph{zero} \texttt{native\_decide}, \emph{zero} \texttt{unsafe}/\texttt{partial}/\texttt{extern}, and \emph{zero} custom \texttt{axiom} declarations.
+Every file adheres to strict modularity limits (maximum $1{,}762$ lines in \texttt{TileSpec\_01.lean}; Palomar specification \texttt{Challenge.lean} is $72$ lines).
+Two kernel-engineering techniques made large-scale decidable verification fast without sacrificing purity:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Depth-$8$ balanced binary lookup trees (\texttt{FunctionalT2\_M144.lean}):} Replacing $144$-step array traversal (\texttt{Array.ofFn} / \texttt{Array.getD}, initially $1{,}130\,\mathrm{s}$ in kernel reduction) with balanced binary trees over the $72$-element sparse support reduced kernel verification time by $269\times$ to $4.2\,\mathrm{s}$.
+  \item \textbf{Pure structural recursion (\texttt{Atlas/CliqueCheck.lean}):} Replacing well-founded \texttt{let rec} recursion (\texttt{WellFounded.fix}, which blocks kernel \texttt{decide} normalization) with fuel-indexed structural recursion (\texttt{hasCliqueLoop}/\texttt{hasCliqueStruct}) enabled all $68$ non-clique spectrality refutations in \texttt{NonTile\_04.lean} to compile cleanly in $11\,\mathrm{s}$.
+\end{enumerate}
+
+The verbatim axiom audit (\texttt{dist/AXIOMS.txt}) inspects $40$ headline and contract theorems: $7$ depend on \emph{zero} axioms (\texttt{[]}), $7$ depend strictly on \texttt{[propext, Quot.sound]}, $26$ depend on the three standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} (entering solely via \texttt{Init} decidability helpers such as \texttt{Int.decLe} and \texttt{List.Nodup}), and \emph{zero} depend on any custom or unsound axiom.
+Beyond the primary \texttt{lean.exe} v4.35.0 kernel, our independent verification harness (\texttt{scripts/\allowbreak verify\_lean\_\allowbreak six\_kernels.py}) re-checks the compiled environment and exported proof terms across all six independent checkers (\texttt{lean.exe}, \texttt{leanchecker --fresh}, \texttt{leanchecker-paranoid --fresh}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, and \texttt{nanoda\_bin}) on both \texttt{Solution} and all $12$ Atlas shards ($20{,}392$ theorems total), alongside a negative tamper test confirming immediate kernel rejection of a false proposition (\texttt{0 = 1}).
+(We explicitly record that the toolchain's prebuilt \texttt{lean4lean.exe} fails on Lean~4.35.0's own \texttt{Std.olean} header and is therefore transparently excluded.)
+
+\subsection{Eight-Language Differential Cross-Verification Stack}
+Every computational witness is verified by at least two independent toolchains in distinct programming languages:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{C11 + hand-written x86-64 GNU Assembly (\texttt{spectral\_oracle.c}, \texttt{cyclotomic\_x64.s}):} Compiled with \texttt{-std=c11 -O3 -Wall -Wextra -Werror}; \texttt{--selftest} verified $150{,}000$ randomized cyclotomic orthogonality trials and $30{,}003$ group-tiling trials with $0$ C-vs-ASM mismatches, and \texttt{--verify} certified $1{,}192/1{,}192$ Zig atlas witnesses plus $8/8$ frontier witnesses with $0$ failures. (On a $2\times 10^6$-iteration throughput microbenchmark, GCC~15 auto-vectorized C11 ran in $35\,\mathrm{ms}$ versus $67\,\mathrm{ms}$ for scalar x86-64 ASM---an honest finding logged in \texttt{docs/benchmarks.md}.)
+  \item \textbf{C++23 exact arbitrary-precision rational simplex (\texttt{farkas\_lp.cpp}):} Compiled with \texttt{-std=c++23 -O3 -static -Wall -Wextra -Werror}; independently verified exact rational convolution and Fourier orthogonality at $M^* = 144$, extracted the exact half-integral $\Z_3^4$ weak-tiling complement, and produced the exact integer Farkas dual vector $y = (2,2,-1,2,-1,-1)$ on $\Z_6$.
+  \item \textbf{Zig~0.17.0 (\texttt{zig\_tiler}) and Rust~1.94.1 (\texttt{\#![forbid(unsafe\_code)]}, \texttt{rust\_spectral}):} Compiled with zero warnings; exhaustively classified all $26$ groups ($2 \le N \le 18$) and constructed the $\BH(7,6)$, $\BH(6,6)$, and $\Z_4^3$ non-periodic witnesses.
+  \item \textbf{CaDiCaL SAT, Python MILP, Eshkol~v1.3.6, Tsotchke Moonlab, and QGTL:} Generated the sharp SAT/MILP thresholds, forward-AD rigidity curves, and pre-registered quantum geometry evaluations.
+\end{itemize}
+
+\section{Epistemic Boundaries, Limitations, and Disclosure}\label{sec:epistemic}
+
+We adhere to strict epistemic hygiene separating what is formally proved from what remains open:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Formal proof boundary:} All $20{,}392$ Lean~4.35.0 theorems (universal divisibility, constructive Farkas duality, all explicit witnesses at $M^*=144$, $\Z_3^4$, $\Z_4^4 \times \Z_2$, $\BH(7,6)$, $\Z_8 \times \Z_4$, $\Z_4^2 \times \Z_2$, $\Z_{72}$, $\Z_6$, and the entire $20{,}264$-theorem small-group atlas) are machine-checked inside the Lean~4 kernel. By contrast, the \emph{negative} bounds $1 \le M \le 143$ (functional $(T_2)$ MILP), $N \in \{20, 24, 27, 28, 30\}$ (Haj{\'o}s SAT), and $\Z_3^3, \Z_4^3, \Z_4^4$ ($\BH(6,3)/\BH(6,4)$ SAT/exhaustive search) rely on external exact MILP/SAT solvers (SciPy HiGHS / CaDiCaL) rather than internal DRAT/LP proof replay inside Lean~4; importing DRAT certificates into Lean~4 is an explicit future milestone (\texttt{ROADMAP.md}).
+  \item \textbf{Scope of Theorem~\ref{thm:m144}:} The sharp minimality $M^* = 144$ is established for \emph{Galois-invariant} positive-definite rational functional tilings satisfying strict $(T_1)$. Non-Galois-invariant functional tilings (where $f(x)$ need not depend only on $\gcdop(x, M)$) are not ruled out by the divisor-lattice MILP for $M \le 143$ and remain an interesting direction for further computation.
+  \item \textbf{Numerical and empirical boundaries:} The Eshkol forward-AD defects and the Moonlab/QGTL observables are float64 evaluations tagged \texttt{numerical\_\allowbreak approximation} ($5$ and $6$ qubits; $|A|=8$), and the randomized-search study yielded \texttt{NULL\_\allowbreak CONFIRMED} under heavy right-censoring at $25{,}000$ steps. Neither constitutes a proof of asymptotic quantum advantage.
+  \item \textbf{Peer-review status and AI-assistance disclosure:} This preprint is independent research by Alexander Stephen Donahue and has \emph{not} been peer reviewed. Large language model assistance (Antigravity / Gemini) was used for code generation, polyglot engineering, Lean~4 proof synthesis, and manuscript drafting under human direction; every mathematical claim in Sections~\ref{sec:prelim}--\ref{sec:atlas-hajos} is backed by deterministic, reproducible, machine-checkable artifacts rather than unverified model output.
+\end{enumerate}
+
+\section{Conclusion and Open Problems}\label{sec:conclusion}
+
+We have mapped and formally anchored five linked finite-group obstruction thresholds---spanning the $26$-group exact Fuglede atlas ($N \le 18$), minimal Haj{\'o}s failures ($|G|=32$ abelian, $|G|=72$ cyclic), minimal Butson Hadamard $S \Rightarrow T$ embeddings ($\Z_3^4$ at $|G|=81$ and $\Z_4^4 \times \Z_2$ at $|G|=512$, plus prime-cardinality $\BH(7,6)$), constructive integer Farkas weak-tiling duality, and the exact minimal order $M^* = 144 = 2^4 \cdot 3^2$ for Galois-invariant positive-definite functional Coven--Meyerowitz $(T_1) \wedge \neg(T_2)$ counterexamples---supported by $20{,}392$ zero-Mathlib Lean~4.35.0 theorems.
+Three sharp open problems naturally follow:
+\begin{enumerate}[leftmargin=2em]
+  \item Can the functional $(T_2)$ threshold $M^* = 144$ be lowered if Galois invariance is dropped (allowing non-constant orbits on $\gcdop(x, M) = e$), or is $M^* = 144$ minimal among \emph{all} positive-definite functional tilings?
+  \item Can Lean~4 DRAT/LRAT proof-certificate replay certify the SAT unsatisfiability proofs for $\Z_3^3$ ($k=6$) and all abelian groups of order $20 \le N \le 30$ internally within the same zero-Mathlib kernel?
+  \item Following Zhang's 2026 $\R^2$ refutation~\cite{zhang2026dim2} and Tan--Zhang's square-free cyclic resolution~\cite{tan2026squarefree}, does the interplay between non-periodic factorizations ($\Z_{72}$) and functional $(T_2)$ breakdown ($\Z_{144}$) yield either a structural proof or a finite counterexample for Fuglede's conjecture on cyclic groups of order $p^a q^b$ ($a \ge 4, b \ge 2$)?
+\end{enumerate}
+
+{\raggedright
+\bibliographystyle{amsplain}
+\bibliography{refs}
+}
+
+\end{document}

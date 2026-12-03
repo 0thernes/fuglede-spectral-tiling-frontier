@@ -1,0 +1,31 @@
+# fuglede-spectral-tiling-frontier — Extended Machine-Readable Reference
+
+Author: Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+Version: 1.0.0 | License: Apache-2.0 (code/proofs), CC-BY-4.0 (prose/figures) | Status: Preprint — Not peer reviewed
+
+## 1. Linked Frontier Theorems
+1. **Sharp Minimal Functional Coven-Meyerowitz (T1) & ~(T2) Order (M* = 144 = 2^4 * 3^2):**
+   - Exhaustive Ramanujan-sum MILP across 1 <= M <= 150 proves zero Galois-invariant positive-definite strict-(T1) counterexamples for 1 <= M <= 143.
+   - At M* = 144, explicit rational pair (f, g) with 10f, 24g integral, S_f = {4,8,9}, S_g = {2,3,16}, sum(f) = sum(g) = 12 satisfies exact (f * g)(x) = 1 everywhere, pd + Fourier orthogonality, strict (T1) on both factors, and simultaneous (T2) violations at f_hat(36) = 12/5, f_hat(72) = 6/5, g_hat(6) = 6.
+   - Lean 4 module: `lean/FugledeAtlas/Witnesses/FunctionalT2_M144.lean` (compiled via depth-8 balanced BST in 4.2 s).
+2. **Minimal Abelian Embeddings of BH(6,3), BH(6,4), and BH(7,6):**
+   - BH(6,3): Z_3^3 (k=6) SAT UNSAT; explicit spectral non-tile in Z_3^4 (|G|=81, |A|=6, 6 nmid 81) + exact half-integral Lev-Matolcsi weak-tiling complement w in {0, 1/2, 1}^81 (21 nonzero entries, sum 2w = 27).
+   - BH(6,4): Exhaustive canonical row scan rules out Z_4^3 (64) and Z_4^4 (256); unique minimal dephased Z_4-module is Z_4^4 x Z_2 (|G|=512, |A|=6).
+   - BH(7,6): Explicit Petrescu-type 7x7 exponent matrix over Z[zeta_6] + Lean 4 inductive proof that 7 nmid 6^r for all r : Nat.
+   - Lean 4 module: `lean/FugledeAtlas/Witnesses/SpectralNonTiles.lean`.
+3. **Exhaustive 26-Group Atlas (2 <= |G| <= 18) & Sharp Non-Hajos Thresholds:**
+   - Zig 0.17.0 bit-parallel u128 classifier: 461,318 normalized subsets -> 7,008 tiles = 7,008 spectral sets (0 Fuglede gaps, 0 non-periodic factorizations).
+   - CaDiCaL SAT UNSAT across composite orders 20, 24, 27, 28, 30; explicit minimal non-periodic factorizations at |G| = 32 (Z_8 x Z_4, Z_4^2 x Z_2) and cyclic |G| = 72 (Z_72), plus Z_4^2 x Z_2^2 (64), Z_12 x Z_6 (72), Z_6^2 x Z_2 (72).
+   - Lean 4 modules: `lean/FugledeAtlas/Atlas/{TileSpec_01..08,NonTile_01..04}.lean` (20,264 atomic theorems) + `HajosNonPeriodic.lean`.
+4. **Constructive Integer Farkas Duality (Normalized Weak Tiling w(0) = 1):**
+   - Universal theorem `farkas_refutes_weak_tile` in `StructuralTheorems.lean` + explicit dual vector y = (2, 2, -1, 2, -1, -1) on Z_6 with sum_{x not in A} y(x) = -3 < 0 refuting all rational normalized weak tilings of A = {0, 1, 3} in Z_6.
+5. **Pre-Registered Numerical & Empirical Studies (strictly separated):**
+   - Eshkol v1.3.6 forward-mode AD (`numerical_approximation`): F_4(alpha), F_6(alpha) flat (E < 1e-29) vs rigid F_5 (E(alpha) = 16 sin^2(alpha/2)).
+   - Moonlab + QGTL (`numerical_approximation`): 5-qubit and 6-qubit matched |A|=8 arms confirm H1a, H1b, H1c (Hajos S(rho) jump +0.67 to +1.04 bits over subgroup and non-tile controls).
+   - Paired CSPRNG vs SplitMix64 benchmark (`empirical_benchmark`): N=40 paired trials, p_holm = 1.0000 -> honest NULL_CONFIRMED.
+
+## 2. Verification Summary
+- Lean 4.35.0: 26 files, 22,257 lines, 20,392 verified theorems, 0 sorry/admit/native_decide/custom axioms.
+- Axiom footprint (`dist/AXIOMS.txt`): 40 audited theorems = 7 zero-axiom `[]`, 7 `[propext, Quot.sound]`, 26 standard `[propext, Classical.choice, Quot.sound]`, 0 custom/forbidden.
+- Independent kernels: `lean.exe`, `leanchecker --fresh`, `leanchecker-paranoid --fresh`, `con-leche --verified`, `con-ron --verified`, `nanoda_bin`.
+- Polyglot oracles: C11 + x86-64 GNU ASM (`150,000` ortho + `30,003` tile checks, `0` mismatches), C++23 exact rational simplex, Zig 0.17.0, Rust 1.94.1 (`#![forbid(unsafe_code)]`, 0 warnings), Eshkol v1.3.6, Moonlab + QGTL, pytest (14/14 pass).

@@ -1,0 +1,42 @@
+'FugledeAtlas.tile_card_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.tile_card_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.non_dvd_no_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.tile_comm' depends on axioms: [propext, Quot.sound]
+'FugledeAtlas.product_lift_non_dvd' depends on axioms: [propext, Quot.sound]
+'FugledeAtlas.checkTileBool_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.farkas_refutes_weak_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.non_dvd_spectral_refutes_fuglede' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.const_weight_not_weak_tile' depends on axioms: [propext, Quot.sound]
+'FugledeAtlas.FunctionalT2.m144_normalized' does not depend on any axioms
+'FugledeAtlas.FunctionalT2.m144_bounded_unit_interval' does not depend on any axioms
+'FugledeAtlas.FunctionalT2.m144_disjoint_support' does not depend on any axioms
+'FugledeAtlas.FunctionalT2.m144_conv_exact_all_144' depends on axioms: [propext, Quot.sound]
+'FugledeAtlas.FunctionalT2.m144_pd_and_fourier_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.FunctionalT2.m144_f_strict_T1' does not depend on any axioms
+'FugledeAtlas.FunctionalT2.m144_g_strict_T1' does not depend on any axioms
+'FugledeAtlas.FunctionalT2.m144_both_violate_T2' does not depend on any axioms
+'FugledeAtlas.SpectralNonTiles.fuglede_ST_fails_Z3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.SpectralNonTiles.z3_4_bh63_is_weak_tile' depends on axioms: [propext, Quot.sound]
+'FugledeAtlas.SpectralNonTiles.fuglede_ST_fails_Z4_4xZ2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.SpectralNonTiles.bh76_petrescu_exact_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.SpectralNonTiles.seven_not_dvd_six_pow' depends on axioms: [propext, Quot.sound]
+'FugledeAtlas.SpectralNonTiles.z6_013_not_weak_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.HajosNonPeriodic.hajos_fails_Z8xZ4_min32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.HajosNonPeriodic.hajos_fails_Z4xZ4xZ2_min32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.HajosNonPeriodic.hajos_fails_Z4_2xZ2_2_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.HajosNonPeriodic.hajos_fails_Z72_debruijn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.HajosNonPeriodic.hajos_fails_Z12xZ6_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.HajosNonPeriodic.hajos_fails_Z6xZ6xZ2_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.Atlas.atlas_counts_consistent' does not depend on any axioms
+'FugledeAtlas.NonVacuity.nonvacuous_spectral_non_tile_Z3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeAtlas.AdversarialTests.adv_reject_mutated_Z3_4_spectral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FugledeSolution.solution_tile_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeSolution.solution_farkas_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeSolution.solution_functional_t2_m144' depends on axioms: [propext, Quot.sound]
+'FugledeSolution.solution_fuglede_st_Z3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeSolution.solution_fuglede_st_BH64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeSolution.solution_bh76_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeSolution.solution_hajos_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FugledeSolution.solution_farkas_Z6' depends on axioms: [propext, Classical.choice, Quot.sound]

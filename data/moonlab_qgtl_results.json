@@ -1,0 +1,13 @@
+{
+  "epistemic_tag": "numerical_approximation",
+  "engine": "Tsotchke Moonlab libquantumsim.dll + QGTL",
+  "arms": [
+    {"name": "Z4xZ4xZ2_SUBGROUP", "regime": "periodic_subgroup_tile", "qubits": 5, "order": 32, "kA": 8, "kB": 4, "norm_ok": 1, "vn_entropy_bits": 0.937201560659, "qft_shannon_bits": 2.000000000000, "qgt_g11": 0.187499999969, "qgt_g12": -0.093749999985, "qgt_g22": 0.234374999961, "qgt_trace": 0.421874999931, "qgt_det": 0.035156249988, "berry_omega12": -0.374999999938},
+    {"name": "Z4xZ4xZ2_HAJOS_NONPER", "regime": "hajos_nonperiodic_min32", "qubits": 5, "order": 32, "kA": 8, "kB": 4, "norm_ok": 1, "vn_entropy_bits": 1.611906972073, "qft_shannon_bits": 3.500000000000, "qgt_g11": 0.187499999970, "qgt_g12": -0.093749999985, "qgt_g22": 0.234374999961, "qgt_trace": 0.421874999932, "qgt_det": 0.035156249989, "berry_omega12": -0.374999999939},
+    {"name": "Z8xZ4_HAJOS_NONPER", "regime": "hajos_nonperiodic_min32", "qubits": 5, "order": 32, "kA": 8, "kB": 4, "norm_ok": 1, "vn_entropy_bits": 1.608557635291, "qft_shannon_bits": 3.500000000000, "qgt_g11": 0.187500000000, "qgt_g12": -0.085937499982, "qgt_g22": 0.225585937463, "qgt_trace": 0.413085937463, "qgt_det": 0.034912109371, "berry_omega12": -0.343749999981},
+    {"name": "Z4xZ4xZ2_NONTILE_CTRL", "regime": "non_tile_control", "qubits": 5, "order": 32, "kA": 8, "kB": 4, "norm_ok": 1, "vn_entropy_bits": 0.887282571816, "qft_shannon_bits": 3.240222972541, "qgt_g11": 0.187499999971, "qgt_g12": -0.089843749985, "qgt_g22": 0.230224609337, "qgt_trace": 0.417724609308, "qgt_det": 0.035095214833, "berry_omega12": -0.359374999942},
+    {"name": "Z4_2xZ2_2_SUBGROUP", "regime": "periodic_subgroup_tile", "qubits": 6, "order": 64, "kA": 8, "kB": 8, "norm_ok": 1, "vn_entropy_bits": 0.811278124459, "qft_shannon_bits": 2.216917186689, "qgt_g11": 0.109374999984, "qgt_g12": -0.070312499994, "qgt_g22": 0.152343749977, "qgt_trace": 0.261718749960, "qgt_det": 0.011718749996, "berry_omega12": -0.187499999963},
+    {"name": "Z4_2xZ2_2_HAJOS_NONPER", "regime": "hajos_nonperiodic_64", "qubits": 6, "order": 64, "kA": 8, "kB": 8, "norm_ok": 1, "vn_entropy_bits": 1.754457005376, "qft_shannon_bits": 3.091917186689, "qgt_g11": 0.109374999954, "qgt_g12": -0.067382812483, "qgt_g22": 0.147399902321, "qgt_trace": 0.256774902275, "qgt_det": 0.011581420891, "berry_omega12": -0.179687499939},
+    {"name": "Z4_3_NONPER_TILE", "regime": "nonperiodic_spectral_tile_64", "qubits": 6, "order": 64, "kA": 8, "kB": 8, "norm_ok": 1, "vn_entropy_bits": 1.855988721446, "qft_shannon_bits": 3.354115921863, "qgt_g11": 0.109374999960, "qgt_g12": -0.082031249982, "qgt_g22": 0.170898437473, "qgt_trace": 0.280273437434, "qgt_det": 0.011962890618, "berry_omega12": -0.218749999938}
+  ]
+}

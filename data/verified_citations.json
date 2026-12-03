@@ -1,0 +1,193 @@
+{
+  "crossref": {
+    "fuglede1974": {
+      "doi": "10.1016/0022-1236(74)90072-X",
+      "title": "Commuting self-adjoint partial differential operators and a group theoretic problem",
+      "authors": [
+        "Fuglede, Bent"
+      ],
+      "journal": "Journal of Functional Analysis",
+      "year": 1974,
+      "volume": "16",
+      "pages": "101-121"
+    },
+    "coven1999": {
+      "doi": "10.1007/BF02803613",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "tao2004": {
+      "doi": "10.4310/MRL.2004.v11.n2.a8",
+      "title": "Fuglede\u2019s conjecture is false in 5 and higher dimensions",
+      "authors": [
+        "Tao, Terence"
+      ],
+      "journal": "Mathematical Research Letters",
+      "year": 2004,
+      "volume": "11",
+      "pages": "251-258"
+    },
+    "matolcsi2005": {
+      "doi": "10.1090/S0002-9939-05-07874-3",
+      "title": "Fuglede\u2019s conjecture fails in dimension 4",
+      "authors": [
+        "Matolcsi, M\u00e1t\u00e9"
+      ],
+      "journal": "Proceedings of the American Mathematical Society",
+      "year": 2005,
+      "volume": "133",
+      "pages": "3021-3026"
+    },
+    "kolountzakis2006tiles": {
+      "doi": "10.1512/iumj.2006.55.2809",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "kolountzakis2006hadamard": {
+      "doi": "10.1007/s00041-005-5059-x",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "farkas2006": {
+      "doi": "10.1007/s00041-006-6049-2",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "laba2002": {
+      "doi": "10.1007/s00041-002-0010-4",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "sands1962": {
+      "doi": "10.1007/BF02020798",
+      "title": "Comparative prime-number theory. III",
+      "authors": [
+        "Knapowski, S.",
+        "Tur\u00e1n, P."
+      ],
+      "journal": "Acta Mathematica Academiae Scientiarum Hungaricae",
+      "year": 1962,
+      "volume": "13",
+      "pages": "343-364"
+    },
+    "debruijn1953": {
+      "doi": "10.1016/S1385-7258(53)50046-0",
+      "title": "On the Factorization of Cyclic Groups",
+      "authors": [
+        "De Bruijn, N.G."
+      ],
+      "journal": "Indagationes Mathematicae (Proceedings)",
+      "year": 1953,
+      "volume": "56",
+      "pages": "370-377"
+    },
+    "tadej2006": {
+      "doi": "10.1007/s11080-006-8220-2",
+      "title": "A Concise Guide to Complex Hadamard Matrices",
+      "authors": [
+        "Tadej, Wojciech",
+        "\u017byczkowski, Karol"
+      ],
+      "journal": "Open Systems &amp; Information Dynamics",
+      "year": 2006,
+      "volume": "13",
+      "pages": "133-177"
+    },
+    "lev2022": {
+      "doi": "10.1007/s00222-021-01076-6",
+      "error": "HTTP Error 404: Not Found"
+    },
+    "kiss2021pqrs": {
+      "doi": "10.1093/imrn/rnz186",
+      "title": "Contact Dual Pairs",
+      "authors": [
+        "Monica Blaga, Adara",
+        "Amelia Salazar, Maria",
+        "Giuseppe Tortorella, Alfonso",
+        "Vizman, Cornelia"
+      ],
+      "journal": "International Mathematics Research Notices",
+      "year": 2020,
+      "volume": "",
+      "pages": ""
+    },
+    "laba2022cm": {
+      "doi": "10.1007/s00222-022-01125-w",
+      "title": "Quantum difference equation for Nakajima varieties",
+      "authors": [
+        "Okounkov, A.",
+        "Smirnov, A."
+      ],
+      "journal": "Inventiones mathematicae",
+      "year": 2022,
+      "volume": "229",
+      "pages": "1203-1299"
+    },
+    "kiss2025functional": {
+      "doi": "10.19086/da.143643",
+      "error": "HTTP Error 404: Not Found"
+    }
+  },
+  "arxiv": {
+    "kiss2025functional_arxiv": {
+      "arxiv": "2411.03854",
+      "title": "Functional tilings and the Coven-Meyerowitz tiling conditions",
+      "authors": [
+        "Gergely Kiss",
+        "Itay Londner",
+        "M\u00e1t\u00e9 Matolcsi",
+        "G\u00e1bor Somlai"
+      ],
+      "published": "2024-11-06"
+    },
+    "zhang2026dim2": {
+      "arxiv": "2607.15632",
+      "title": "Both directions of Fuglede's conjecture fail in dimension two",
+      "authors": [
+        "Tao Zhang"
+      ],
+      "published": "2026-07-17"
+    },
+    "fan2026pgroups": {
+      "arxiv": "2609.00087",
+      "title": "Translational tiles without spectra in finite abelian p-groups",
+      "authors": [
+        "Shilei Fan",
+        "Mamateli Kadir"
+      ],
+      "published": "2026-08-31"
+    },
+    "tan2026squarefree": {
+      "arxiv": "2610.02218",
+      "title": "Fuglede's Conjecture for Cyclic Groups of Square-free Order",
+      "authors": [
+        "Hu Tan",
+        "Ying Zhang"
+      ],
+      "published": "2026-09-09"
+    },
+    "ferguson2020z2_10": {
+      "arxiv": "1910.04212",
+      "title": "Addendum to \"Fuglede's conjecture fails in 4 dimensions over odd prime fields\"",
+      "authors": [
+        "Samuel Ferguson",
+        "Nat Sothanaphan"
+      ],
+      "published": "2019-10-10"
+    },
+    "malikiosis2017": {
+      "arxiv": "1612.01247",
+      "title": "Charged Lifshitz black hole and probed Lorentz-violation fermions from holography",
+      "authors": [
+        "Cheng-Jian Luo",
+        "Xiao-Mei Kuang",
+        "Fu-Wen Shu"
+      ],
+      "published": "2016-12-05"
+    },
+    "haagerup1997": {
+      "arxiv": "math/9703219",
+      "title": "Some independence results on reflection",
+      "authors": [
+        "James Cummings",
+        "Saharon Shelah"
+      ],
+      "published": "1997-03-15"
+    }
+  }
+}

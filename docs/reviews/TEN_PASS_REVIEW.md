@@ -1,0 +1,14 @@
+# Ten-Pass Defensible Independent Research Review (`docs/reviews/TEN_PASS_REVIEW.md`)
+
+Systematic self-audit following the Defensible Independent AI Research Playbook v1.3:
+
+1. **Pass 1 — Claim Inventory (`CLAIMS.md`):** Every claim (`C1`–`C10`) mapped to exact Lean theorem / JSON dataset / pytest check and explicit falsification condition. **PASS.**
+2. **Pass 2 — Formal Proof & Axiom Hygiene (`lean/`, `dist/AXIOMS.txt`):** `20,392` theorems across `26` zero-Mathlib Lean 4.35.0 files, `0` `sorry`/`admit`/`native_decide`/custom axioms, verified by `6` independent kernels + negative tamper test (`0 = 1` rejected). **PASS.**
+3. **Pass 3 — Statement Fidelity (`lean/STATEMENT_FIDELITY.md`):** Every definition and theorem in `paper/main.tex` verified verbatim against `AbelianGroup.lean` and `Challenge.lean` (caught & resolved Finding F12 on Lev–Matolcsi normalization $w(0)=1$). **PASS.**
+4. **Pass 4 — Polyglot Differential Verification:** C11 + x86-64 ASM (`180,003` checks, `0` mismatches), C++23 exact $\Q$ simplex, Zig `0.17.0` (`461,318` subsets), Rust `1.94.1` (`#![forbid(unsafe_code)]`, `0` warnings), Python `Fraction` (`14/14` pytest). **PASS.**
+5. **Pass 5 — Pre-Registration & Statistical Integrity (`PREREGISTRATION.md`, `DEVIATIONS.md`):** Hypotheses `H1a`, `H1b`, `H1c` and Experiment 2 frozen pre-execution; Experiment 2 reported honestly as `NULL_CONFIRMED` ($p_{\mathrm{Holm}} = 1.0000$) with censoring disclosed. **PASS.**
+6. **Pass 6 — Live Bibliographic Verification (`data/verified_bibliography_exact.json`):** `27/27` references live-verified against Crossref REST API and arXiv Atom API; `9` wrong memory DOIs caught and eliminated prior to drafting (Finding F07). **PASS.**
+7. **Pass 7 — Typesetting & Visual Inspection (`paper/main.tex`, `paper/figures/`):** `0` TeX/BibTeX/hyperref/hbox warnings; clean-room `arxiv_submission.tar.gz` compiles with `0` warnings; all 4 PNG figures and all 14 rendered PDF pages visually inspected via `read_file` (caught & fixed Findings F13, F14). **PASS.**
+8. **Pass 8 — Epistemic & Legal Hygiene (`LIMITATIONS.md`, `LICENSE`):** Sole natural-person author (`Alexander Stephen Donahue`, ORCID `0009-0006-8168-9648`), explicit `"Not peer reviewed"`, transparent AI-assistance disclosure, zero `"0thernes LLC"` leaks in public artifacts, strict separation between kernel proofs, external MILP/SAT bounds, and float64 numerical approximations. **PASS.**
+9. **Pass 9 — Build Standard v1.2.0 Compliance (`repo.yaml`, `dist/repo_audit.json`):** Hard Rules `R1`–`R8` satisfied; `Structure 100.0%`, `fail 0`, `placeholders = 0`. **PASS.**
+10. **Pass 10 — Cryptographic & Archival Reproducibility (`MANIFEST.sha256`, `I:\White Papers\...`):** SHA-256 manifests verified on tracked files, 11-format white paper bundle + portable offline git bundle exported and validated. **PASS.**

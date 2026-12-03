@@ -1,0 +1,28 @@
+# Build outputs, caches, and compiled binaries
+lean/.lake/
+engines/rust_spectral/target/
+engines/**/*.exe
+engines/**/*.pdb
+engines/**/*.o
+engines/**/*.obj
+engines/**/*.tmp.o
+engines/**/a.out*
+paper/build/
+dist/Solution.export
+dist/nanoda_config.json
+
+# Python / pytest / OS / editor artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp

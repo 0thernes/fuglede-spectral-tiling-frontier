@@ -1,0 +1,15 @@
+# fuglede-spectral-tiling-frontier
+
+> Sharp finite-group spectral-tiling obstruction thresholds (functional Coven-Meyerowitz M* = 144, Butson Hadamard BH(6,3)/BH(6,4)/BH(7,6), minimal non-Hajos |G| = 32 / 72, constructive integer Farkas duality), backed by 20,392 zero-Mathlib Lean 4.35.0 theorems verified across 6 independent kernels and an 8-language differential verification stack.
+
+## Key Entry Points
+- [README.md](README.md): Overview, headline results, quickstart, and verification summary
+- [AGENTS.md](AGENTS.md): Canonical instructions, invariants, and exact verification commands
+- [CLAIMS.md](CLAIMS.md): Claim-by-claim falsifiability ledger linking every theorem to Lean 4 and tests
+- [LIMITATIONS.md](LIMITATIONS.md): Strict epistemic boundaries separating formal proofs, external SAT/MILP bounds, and float64 numerical studies
+- [REPLICATION.md](REPLICATION.md): Step-by-step clean-clone replication protocol and verification log
+- [PREREGISTRATION.md](PREREGISTRATION.md): Pre-registered quantum geometry (Moonlab/QGTL) and entropy benchmark protocols
+- [paper/main.tex](paper/main.tex): 14-page zero-warning AMS-LaTeX preprint monograph
+- [lean/Challenge.lean](lean/Challenge.lean): 72-line Palomar contract specifying all 8 headline formal theorems
+- [lean/Solution.lean](lean/Solution.lean): Zero-Mathlib Lean 4.35.0 proofs discharging all 8 contracts
+- [dist/AXIOMS.txt](dist/AXIOMS.txt): Verbatim `#print axioms` audit (40 audited theorems, 0 custom axioms)

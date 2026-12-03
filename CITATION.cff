@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "The Spectral-Tiling Obstruction Frontier: Sharp Finite-Group Thresholds, Functional Coven-Meyerowitz Rigidity, Exact Farkas Dual Certificates, and Quantum Fourier Geometry"
+message: "If you cite or reuse this formalization, computational atlas, or preprint, please cite it using the metadata below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-03"
+license: Apache-2.0
+repository-code: "https://github.com/0thernes/fuglede-spectral-tiling-frontier"
+url: "https://github.com/0thernes/fuglede-spectral-tiling-frontier"
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    city: Spokane
+    region: WA
+    country: US
+keywords:
+  - fuglede-conjecture
+  - coven-meyerowitz
+  - functional-tilings
+  - butson-hadamard
+  - hajos-property
+  - farkas-duality
+  - lean4
+  - formal-verification
+  - quantum-geometric-tensor
+abstract: >-
+  A machine-checked investigation (20,392 zero-Mathlib Lean 4.35.0 theorems verified
+  across 6 independent kernels and an 8-language differential verification stack)
+  establishing sharp finite-group obstruction thresholds for functional Coven-Meyerowitz
+  rigidity (M* = 144), Butson Hadamard spectral non-tiles (Z_3^4, Z_4^4 x Z_2, BH(7,6)),
+  minimal non-Hajos factorizations (|G| = 32 abelian, |G| = 72 cyclic), constructive
+  integer Farkas weak-tiling duality, and pre-registered quantum Fourier geometry studies.

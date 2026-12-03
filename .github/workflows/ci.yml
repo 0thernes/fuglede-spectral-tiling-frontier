@@ -1,0 +1,67 @@
+name: CI (Informational Verification)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  verify-python-and-lean:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pytest
+        run: python -m pip install --upgrade pip pytest
+      - name: Run quickstart demo and pytest verification suite
+        run: |
+          python examples/quickstart_demo.py
+          pytest -v tests/test_fuglede_frontier_suite.py
+          python scripts/check_readme_axioms.py
+      - name: Static lint check (ruff / py_compile)
+        continue-on-error: true
+        run: python -m py_compile scripts/*.py tests/*.py examples/*.py
+      - name: Check C11/C++23 strict compile + sanitizers (Linux)
+        if: runner.os == 'Linux'
+        continue-on-error: true
+        run: |
+          g++ -std=c++23 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined engines/cpp_lp_farkas/farkas_lp.cpp -o /tmp/farkas_lp
+          /tmp/farkas_lp --verify-m144
+
+  security-scan:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scan with gitleaks (report-only)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  docs-pages:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
