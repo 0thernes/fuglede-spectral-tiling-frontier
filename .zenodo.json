@@ -1,0 +1,34 @@
+{
+  "title": "The Spectral-Tiling Obstruction Frontier: Sharp Finite-Group Thresholds, Functional Coven-Meyerowitz Rigidity at M*=144, Exact Farkas Duality, and a 20,264-Theorem Abelian Tiling Atlas",
+  "description": "Zero-Mathlib Lean 4.35.0 six-kernel formalization (20,392 theorems) proving translational tiling divisibility, exact integer Farkas weak-tiling duality, an explicit rational Galois-invariant positive-definite functional tiling pair (f,g) on Z_144 satisfying strict (T1) on both factors while violating (T2) simultaneously (with 1..143 UNSAT by exact MILP), cyclotomic Butson Hadamard spectral non-tiles BH(6,3) in Z_3^4 (with exact half-integral Lev-Matolcsi weak tiling) and BH(6,4) in Z_4^4 x Z_2, minimal non-periodic Hajos factorizations at |G|=32 and Z_72, and 20,264 atomic theorems verifying exact Fuglede equivalence (7,008 = 7,008) across all 26 finite abelian groups of order 2 <= |G| <= 18. Status: Preprint \u2014 Not peer reviewed.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-04",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "orcid": "0009-0006-8168-9648",
+      "affiliation": "Independent Researcher, Spokane, WA, USA"
+    }
+  ],
+  "keywords": [
+    "Fuglede conjecture",
+    "Coven-Meyerowitz",
+    "spectral sets",
+    "translational tiling",
+    "Butson Hadamard",
+    "Hajos factorization",
+    "Farkas duality",
+    "Lean 4",
+    "six-kernel verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/0thernes/fuglede-spectral-tiling-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

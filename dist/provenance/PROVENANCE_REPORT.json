@@ -1,0 +1,72 @@
+{
+  "repo": "fuglede-spectral-tiling-frontier",
+  "version": "v1.0.0",
+  "generated_utc": "2026-12-04T23:30:17Z",
+  "manifest_entries": 148,
+  "artifacts": {
+    "MANIFEST.sha256": {
+      "path": "MANIFEST.sha256",
+      "sha256": "f452c2b4e0fc14685ed4498a3eb9aedf42b9490a0407d1a0f283f9c49058842e",
+      "size_bytes": 13976,
+      "rfc3161": {
+        "file": "dist/provenance/MANIFEST.sha256.tsr",
+        "tsa": "http://timestamp.digicert.com",
+        "verified": true,
+        "tamper_rejected": true
+      },
+      "opentimestamps": {
+        "file": "dist/provenance/MANIFEST.sha256.ots",
+        "calendars": [
+          "https://a.pool.opentimestamps.org/digest",
+          "https://b.pool.opentimestamps.org/digest",
+          "https://alice.btc.calendar.opentimestamps.org/digest"
+        ],
+        "verified": true,
+        "tamper_rejected": true
+      }
+    },
+    "Donahue_2026_fuglede_spectral_tiling_frontier.pdf": {
+      "path": "dist/Donahue_2026_fuglede_spectral_tiling_frontier.pdf",
+      "sha256": "138591c92cf2d165315666e033daed3047411eccd7c51f26da1073dff481e1d9",
+      "size_bytes": 348594,
+      "rfc3161": {
+        "file": "dist/provenance/Donahue_2026_fuglede_spectral_tiling_frontier.pdf.tsr",
+        "tsa": "http://timestamp.digicert.com",
+        "verified": true,
+        "tamper_rejected": true
+      },
+      "opentimestamps": {
+        "file": "dist/provenance/Donahue_2026_fuglede_spectral_tiling_frontier.pdf.ots",
+        "calendars": [
+          "https://a.pool.opentimestamps.org/digest",
+          "https://b.pool.opentimestamps.org/digest",
+          "https://alice.btc.calendar.opentimestamps.org/digest"
+        ],
+        "verified": true,
+        "tamper_rejected": true
+      }
+    },
+    "arxiv_submission.tar.gz": {
+      "path": "dist/arxiv_submission.tar.gz",
+      "sha256": "d61573b55219d2a9df353719bec37c600459b751cad1c35da19bc872d0dd4f4d",
+      "size_bytes": 142361,
+      "rfc3161": {
+        "file": "dist/provenance/arxiv_submission.tar.gz.tsr",
+        "tsa": "http://timestamp.digicert.com",
+        "verified": true,
+        "tamper_rejected": true
+      },
+      "opentimestamps": {
+        "file": "dist/provenance/arxiv_submission.tar.gz.ots",
+        "calendars": [
+          "https://a.pool.opentimestamps.org/digest",
+          "https://b.pool.opentimestamps.org/digest",
+          "https://alice.btc.calendar.opentimestamps.org/digest"
+        ],
+        "verified": true,
+        "tamper_rejected": true
+      }
+    }
+  },
+  "all_passed": true
+}

@@ -1,51 +1,127 @@
-schema_version: "1.0"
-project: fuglede-spectral-tiling-frontier
-author: "Alexander Stephen Donahue"
-orcid: "0009-0006-8168-9648"
-toolchain: "leanprover/lean4:v4.35.0"
-mathlib_dependency: false
-palomar_contract:
-  challenge_file: "lean/Challenge.lean"
-  solution_file: "lean/Solution.lean"
-  axioms_file: "dist/AXIOMS.txt"
-  comparator_config: "lean/comparator.json"
-  fidelity_report: "lean/STATEMENT_FIDELITY.md"
-  max_file_lines_limit: 10000
-  observed_max_file_lines: 1762
-metrics:
-  lean_files: 26
-  total_lean_lines: 22257
-  verified_theorems: 20392
-  atlas_atomic_theorems: 20264
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Alexander Stephen Donahue
+version: v0.4
+release_version: 1.0.0
+project:
+  name: 'The Spectral-Tiling Obstruction Frontier: Sharp Finite-Group Thresholds, Functional Coven-Meyerowitz
+    Rigidity at M*=144, Exact Farkas Duality, and a 20,264-Theorem Abelian Tiling Atlas'
+  description: Zero-Mathlib Lean 4.35.0 six-kernel formalization (20,392 theorems) proving translational
+    tiling divisibility, exact integer Farkas weak-tiling duality, an explicit rational Galois-invariant
+    positive-definite functional tiling pair (f,g) on Z_144 satisfying strict (T1) on both factors while
+    violating (T2) simultaneously (with 1..143 UNSAT by exact MILP), cyclotomic Butson Hadamard spectral
+    non-tiles BH(6,3) in Z_3^4 (with exact half-integral Lev-Matolcsi weak tiling) and BH(6,4) in Z_4^4
+    x Z_2, minimal non-periodic Hajos factorizations at |G|=32 and Z_72, and 20,264 atomic theorems verifying
+    exact Fuglede equivalence (7,008 = 7,008) across all 26 finite abelian groups of order 2 <= |G| <=
+    18.
+  authors:
+  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, github:0thernes)
+  responsible_maintainers:
+  - Alexander Stephen Donahue (0_0@0thernes.art, github:0thernes)
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CA
+  - math.CO
+  - math.NT
+  - cs.LO
+  msc2020:
+  - 42B99
+  - 05B45
+  - 11B75
+  - 03B35
+sources:
+- title: The Spectral-Tiling Obstruction Frontier
+  authors:
+  - Alexander Stephen Donahue
+  id: https://github.com/0thernes/fuglede-spectral-tiling-frontier
+  type: original-proof
+  relationship: formalizes
+  note: Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not peer reviewed).
+- title: Tiling the integers with translates of one finite set
+  authors:
+  - Ethan M. Coven
+  - Aaron Meyerowitz
+  id: https://doi.org/10.1006/jabr.1998.7628
+  type: article
+  relationship: background
+  note: Functional Coven-Meyerowitz sharp (T1)-without-(T2) threshold constructed and verified at M*=144.
+status:
+  scope: 20,392 zero-Mathlib Lean 4.35.0 theorems verified across 6 independent kernels. External MILP/SAT
+    bounds for M<=143 and Z_3^3/Z_4^3/Z_4^4 explicitly separated from Lean kernel proofs.
   sorry_count: 0
-  admit_count: 0
-  native_decide_count: 0
-  custom_axioms_count: 0
-  audited_axioms_summary:
-    total_audited: 40
-    zero_axiom: 7
-    propext_quot_only: 7
-    standard_three_axioms: 26
-    forbidden: 0
-independent_kernels:
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: manual
+    notes: Alexander Stephen Donahue directed problem formulation, frontier exploration, verification
+      standards (Build Standard v1.2.0), falsification audits, and manuscript review.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    - Claude / Codex (local agentic workflows)
+    framework: Antigravity
+    notes: Assisted with zero-Mathlib Lean 4.35.0 proof engineering, six-kernel verification, polyglot
+      differential oracles, and AMS-LaTeX drafting under human direction.
+review:
+  status: self-assessed
+  notes: Independent research preprint (not externally peer reviewed). Verified locally across 6 independent
+    Lean 4.35.0 kernels (lean, leanchecker, leanchecker-paranoid, con-leche, con-ron, nanoda_bin) with
+    live negative tamper gates and independent compiled polyglot oracles.
+legacy_metadata:
+  schema_version: '1.0'
+  project: fuglede-spectral-tiling-frontier
+  author: Alexander Stephen Donahue
+  orcid: 0009-0006-8168-9648
+  toolchain: leanprover/lean4:v4.35.0
+  mathlib_dependency: false
+  palomar_contract:
+    challenge_file: lean/Challenge.lean
+    solution_file: lean/Solution.lean
+    axioms_file: dist/AXIOMS.txt
+    comparator_config: lean/comparator.json
+    fidelity_report: lean/STATEMENT_FIDELITY.md
+    max_file_lines_limit: 10000
+    observed_max_file_lines: 1762
+  metrics:
+    lean_files: 26
+    total_lean_lines: 22257
+    verified_theorems: 20392
+    atlas_atomic_theorems: 20264
+    sorry_count: 0
+    admit_count: 0
+    native_decide_count: 0
+    custom_axioms_count: 0
+    audited_axioms_summary:
+      total_audited: 40
+      zero_axiom: 7
+      propext_quot_only: 7
+      standard_three_axioms: 26
+      forbidden: 0
+  independent_kernels:
   - name: lean
-    version: "4.35.0"
-    mode: "lake build"
+    version: 4.35.0
+    mode: lake build
   - name: leanchecker
-    version: "4.35.0"
-    mode: "--fresh"
+    version: 4.35.0
+    mode: --fresh
   - name: leanchecker-paranoid
-    version: "4.35.0"
-    mode: "--fresh"
+    version: 4.35.0
+    mode: --fresh
   - name: con-leche
-    version: "4.35.0-bundle"
-    mode: "--verified"
+    version: 4.35.0-bundle
+    mode: --verified
   - name: con-ron
-    version: "4.35.0-bundle"
-    mode: "--verified"
+    version: 4.35.0-bundle
+    mode: --verified
   - name: nanoda_bin
-    version: "4.35.0-bundle"
-    mode: "permitted_axioms=[propext,Classical.choice,Quot.sound]"
-excluded_kernels:
+    version: 4.35.0-bundle
+    mode: permitted_axioms=[propext,Classical.choice,Quot.sound]
+  excluded_kernels:
   - name: lean4lean
-    reason: "Prebuilt binary in leanprover/lean4:v4.35.0 fails with incompatible .olean header on toolchain Std.olean."
+    reason: Prebuilt binary in leanprover/lean4:v4.35.0 fails with incompatible .olean header on toolchain
+      Std.olean.

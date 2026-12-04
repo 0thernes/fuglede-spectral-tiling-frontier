@@ -26,3 +26,6 @@ Thumbs.db
 *.swp
 *.swo
 *.tmp
+
+# Large kernel export & build artifacts
+*.export
