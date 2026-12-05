@@ -2,6 +2,10 @@ name = "fuglede_atlas"
 version = "1.0.0"
 defaultTargets = ["FugledeAtlas", "Challenge", "Solution", "VerifyAxioms"]
 
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
 [[lean_lib]]
 name = "FugledeAtlas"
 
