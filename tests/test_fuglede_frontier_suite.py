@@ -365,9 +365,9 @@ def test_preregistered_qrng_benchmark_honest_null():
 # B22 & B07: Lean 4 Static Hygiene, Axiom Purity, and Regression Checks
 # ---------------------------------------------------------------------------
 def test_lean_static_hygiene_zero_sorry_zero_native_decide():
-    """Regression & hygiene gate: zero sorry/admit/native_decide/custom axioms across all 26 Lean files."""
+    """Regression & hygiene gate: zero sorry/admit/native_decide/custom axioms across all proof Lean files."""
     lean_files = sorted(p for p in LEAN.rglob("*.lean") if ".lake" not in p.parts)
-    assert len(lean_files) == 26
+    assert len(lean_files) == 28  # 26 core files + PalomarChallenge.lean + PalomarSolution.lean
     forbidden = [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"\bunsafe\b", r"\bpartial\b", r"^\s*axiom\s+"]
     total_thms = 0
     for p in lean_files:
@@ -375,10 +375,15 @@ def test_lean_static_hygiene_zero_sorry_zero_native_decide():
         assert len(txt.splitlines()) < 10000, f"Palomar 10k line cap violated: {p}"
         clean = re.sub(r"/-.*?-/", "", txt, flags=re.S)
         clean = re.sub(r"--[^\n]*", "", clean)
+        if p.name == "PalomarChallenge.lean":
+            # Deliberate Palomar Comparator stub (excluded from defaultTargets)
+            for pat in forbidden[1:]:
+                assert re.search(pat, clean, flags=re.M) is None, f"Forbidden {pat} in {p}"
+            continue
         for pat in forbidden:
             assert re.search(pat, clean, flags=re.M) is None, f"Forbidden {pat} in {p}"
         total_thms += len(re.findall(r"^\s*(?:private\s+)?theorem\s+", clean, flags=re.M))
-    assert total_thms == 20392
+    assert total_thms == 20400  # 20,392 core + 8 PalomarSolution contracts
 
 
 def test_verbatim_axioms_strictly_standard():

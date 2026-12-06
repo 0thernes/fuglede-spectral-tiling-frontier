@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Alexander Stephen Donahue
 version: v0.4
@@ -14,10 +14,11 @@ project:
     x Z_2, minimal non-periodic Hajos factorizations at |G|=32 and Z_72, and 20,264 atomic theorems verifying
     exact Fuglede equivalence (7,008 = 7,008) across all 26 finite abelian groups of order 2 <= |G| <=
     18.
-  authors:
-  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, github:0thernes)
-  responsible_maintainers:
-  - Alexander Stephen Donahue (0_0@0thernes.art, github:0thernes)
+  authors: &id001
+  - name: Alexander Stephen Donahue
+    github: 0thernes
+    orcid: 0009-0006-8168-9648
+  responsible_maintainers: *id001
   license: Apache-2.0
 classification:
   arxiv:
@@ -43,7 +44,7 @@ sources:
   - Ethan M. Coven
   - Aaron Meyerowitz
   id: https://doi.org/10.1006/jabr.1998.7628
-  type: article
+  type: paper
   relationship: background
   note: Functional Coven-Meyerowitz sharp (T1)-without-(T2) threshold constructed and verified at M*=144.
 status:

@@ -1,6 +1,6 @@
 name = "fuglede_atlas"
 version = "1.0.0"
-defaultTargets = ["FugledeAtlas", "Challenge", "Solution", "VerifyAxioms"]
+defaultTargets = ["FugledeAtlas", "Challenge", "Solution", "PalomarSolution", "VerifyAxioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -14,6 +14,12 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
+
+[[lean_lib]]
+name = "PalomarChallenge"
+
+[[lean_lib]]
+name = "PalomarSolution"
 
 [[lean_lib]]
 name = "VerifyAxioms"
