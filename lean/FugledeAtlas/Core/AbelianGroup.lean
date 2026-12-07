@@ -1,3 +1,4 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Core finite abelian group theory, exact cyclotomic arithmetic over Z[zeta_m],
    translational tiling, periodicity (Hajos/Sands), spectrality (Fuglede/Butson-Hadamard),
@@ -5,6 +6,8 @@
    and functional positive-definite tilings (Coven-Meyerowitz T1/T2).
 
    Pure zero-Mathlib Lean 4.35.0 (Init only), zero Classical.choice, zero native_decide. -/
+
+@[expose] public section
 
 namespace FugledeAtlas
 
@@ -333,3 +336,5 @@ def cyclicConv (M : Nat) (f g : Nat → Nat) (x : Nat) : Nat :=
   (List.range M).foldl (fun acc y => acc + f y * g ((x + M - y % M) % M)) 0
 
 end FugledeAtlas
+
+end

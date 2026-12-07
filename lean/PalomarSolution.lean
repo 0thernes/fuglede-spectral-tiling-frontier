@@ -1,10 +1,13 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Palomar Solution Module: discharges all eight headline contracts from PalomarChallenge
    inside namespace FugledePalomar with zero Mathlib, zero sorry, zero native_decide,
    and strictly standard Lean axioms [propext, Classical.choice, Quot.sound]. -/
 
-import Challenge
-import Solution
+public import Challenge
+public import Solution
+
+@[expose] public section
 
 namespace FugledePalomar
 
@@ -35,3 +38,5 @@ theorem palomar_8_farkas_Z6 : Stmt_FarkasZ6 :=
   solution_farkas_Z6
 
 end FugledePalomar
+
+end

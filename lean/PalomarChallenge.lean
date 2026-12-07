@@ -1,3 +1,4 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Standalone Palomar Comparator Challenge Contract (PalomarChallenge.lean):
    100% self-contained zero-import Lean 4.35.0 specification (zero Mathlib, zero local
@@ -6,6 +7,8 @@
    Compiles in complete isolation (`lean -o ...`) against Lean 4.35.0 core only, and
    verified mechanically by `lake comparator --config comparator.json --paranoid` against
    the sorry-free PalomarSolution.lean. Excluded from defaultTargets in lakefile.toml. -/
+
+@[expose] public section
 
 namespace FugledeAtlas
 
@@ -551,3 +554,5 @@ theorem palomar_7_hajos_minimal : Stmt_HajosMinimal := by sorry
 theorem palomar_8_farkas_Z6 : Stmt_FarkasZ6 := by sorry
 
 end FugledePalomar
+
+end

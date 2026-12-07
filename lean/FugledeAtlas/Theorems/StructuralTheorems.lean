@@ -1,3 +1,4 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Constructive, zero-Mathlib, zero-Classical.choice structural theorems for:
    - Translational tilings & exact divisibility (|A| * |T| = |G|)
@@ -6,7 +7,9 @@
    - Non-divisible spectral counterexample bridge
    - Soundness of the Boolean tiling checker -/
 
-import FugledeAtlas.Core.AbelianGroup
+public import FugledeAtlas.Core.AbelianGroup
+
+@[expose] public section
 
 namespace FugledeAtlas
 
@@ -589,3 +592,5 @@ theorem const_weight_not_weak_tile (N : Nat) (sub : Nat → Nat → Nat) (A : Li
   omega
 
 end FugledeAtlas
+
+end

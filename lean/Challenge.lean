@@ -1,12 +1,15 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Palomar Challenge Contract (< 150 lines): formal statements of the headline theorems
    proven in Solution.lean with zero Mathlib, zero sorry, zero native_decide, and zero custom axioms
    (strictly within standard Lean axioms [propext, Classical.choice, Quot.sound]). -/
 
-import FugledeAtlas.Core.AbelianGroup
-import FugledeAtlas.Witnesses.FunctionalT2_M144
-import FugledeAtlas.Witnesses.SpectralNonTiles
-import FugledeAtlas.Witnesses.HajosNonPeriodic
+public import FugledeAtlas.Core.AbelianGroup
+public import FugledeAtlas.Witnesses.FunctionalT2_M144
+public import FugledeAtlas.Witnesses.SpectralNonTiles
+public import FugledeAtlas.Witnesses.HajosNonPeriodic
+
+@[expose] public section
 
 namespace FugledeChallenge
 
@@ -70,3 +73,5 @@ def Stmt_FarkasZ6 : Prop :=
   ∀ den w, ¬ IsWeakTile 6 SpectralNonTiles.subZ6 SpectralNonTiles.A_Z6_nonWT w den
 
 end FugledeChallenge
+
+end

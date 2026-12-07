@@ -1,3 +1,4 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Theorem 3 (Sharp Minimal Non-Periodic Hajos-Sands-de Bruijn Factorizations):
    - Sharp minimal abelian order N* = 32 (5-qubit groups Z_8 x Z_4 and Z_4 x Z_4 x Z_2)
@@ -5,8 +6,10 @@
    - Sharp minimal cyclic order N*_cyc = 72 (de Bruijn Z_72), plus Z_12 x Z_6 and Z_6 x Z_6 x Z_2
    Pure zero-Mathlib Lean 4.35.0, zero Classical.choice, zero native_decide. -/
 
-import FugledeAtlas.Core.AbelianGroup
-import FugledeAtlas.Theorems.StructuralTheorems
+public import FugledeAtlas.Core.AbelianGroup
+public import FugledeAtlas.Theorems.StructuralTheorems
+
+@[expose] public section
 
 namespace FugledeAtlas.HajosNonPeriodic
 
@@ -99,3 +102,5 @@ theorem hajos_fails_Z6xZ6xZ2_72 :
    by decide, by decide⟩
 
 end FugledeAtlas.HajosNonPeriodic
+
+end

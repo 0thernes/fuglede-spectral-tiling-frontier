@@ -1,10 +1,13 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Theorem 2 (Spectral Non-Tiles, Lev-Matolcsi Exact Half-Integral Weak Tiling,
    Minimal Abelian Modules of BH(6,3), BH(6,4), BH(7,6), and Exact Integer Farkas Refutation).
    Pure zero-Mathlib Lean 4.35.0, zero Classical.choice, zero native_decide. -/
 
-import FugledeAtlas.Core.AbelianGroup
-import FugledeAtlas.Theorems.StructuralTheorems
+public import FugledeAtlas.Core.AbelianGroup
+public import FugledeAtlas.Theorems.StructuralTheorems
+
+@[expose] public section
 
 namespace FugledeAtlas.SpectralNonTiles
 
@@ -162,3 +165,5 @@ theorem z6_013_not_weak_tile : ∀ den w, ¬ IsWeakTile 6 subZ6 A_Z6_nonWT w den
   · exact z6_farkas_cert_valid
 
 end FugledeAtlas.SpectralNonTiles
+
+end

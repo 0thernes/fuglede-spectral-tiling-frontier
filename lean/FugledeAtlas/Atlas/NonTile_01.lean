@@ -1,8 +1,11 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Exhaustive Non-Tile / Non-Spectral Refutation Shard 01/04 (all 16 abelian groups, order 2..12).
    Contains 1562 individually kernel-verified refutation theorems. -/
 
-import FugledeAtlas.Atlas.GroupTables
+public import FugledeAtlas.Atlas.GroupTables
+
+@[expose] public section
 
 namespace FugledeAtlas.Atlas
 
@@ -1570,3 +1573,5 @@ theorem nontile_ndvd_Z11_1560 : ∀ T, ¬ IsTileSpec 11 add_Z11 [0, 1, 2, 4, 7, 
 theorem nontile_ndvd_Z11_1561 : ∀ T, ¬ IsTileSpec 11 add_Z11 [0, 3, 4, 7, 8] T := non_dvd_no_tile 11 add_Z11 [0, 3, 4, 7, 8] add_Z11_closed (by decide)
 
 end FugledeAtlas.Atlas
+
+end

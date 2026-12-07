@@ -1,12 +1,15 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Non-Vacuity Verification: proves every central predicate defined in FugledeAtlas is
    constructively inhabited (no vacuous truths, zero Classical.choice). -/
 
-import FugledeAtlas.Core.AbelianGroup
-import FugledeAtlas.Theorems.StructuralTheorems
-import FugledeAtlas.Witnesses.FunctionalT2_M144
-import FugledeAtlas.Witnesses.SpectralNonTiles
-import FugledeAtlas.Witnesses.HajosNonPeriodic
+public import FugledeAtlas.Core.AbelianGroup
+public import FugledeAtlas.Theorems.StructuralTheorems
+public import FugledeAtlas.Witnesses.FunctionalT2_M144
+public import FugledeAtlas.Witnesses.SpectralNonTiles
+public import FugledeAtlas.Witnesses.HajosNonPeriodic
+
+@[expose] public section
 
 namespace FugledeAtlas.NonVacuity
 
@@ -40,3 +43,5 @@ theorem nonvacuous_functional_t1_not_t2_M144 :
   decide
 
 end FugledeAtlas.NonVacuity
+
+end

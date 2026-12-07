@@ -1,10 +1,13 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    All 26 non-isomorphic finite abelian groups of order 2..18 with O(1) closed-form
    group arithmetic, closure proofs, and exact cyclotomic zero-set/clique refuters.
    Pure zero-Mathlib Lean 4.35.0, zero Classical.choice, zero native_decide. -/
 
-import FugledeAtlas.Core.AbelianGroup
-import FugledeAtlas.Theorems.StructuralTheorems
+public import FugledeAtlas.Core.AbelianGroup
+public import FugledeAtlas.Theorems.StructuralTheorems
+
+@[expose] public section
 
 namespace FugledeAtlas.Atlas
 
@@ -194,3 +197,5 @@ theorem add_Z6xZ3_closed : ∀ a b, a < 18 → b < 18 → add_Z6xZ3 a b < 18 := 
   intro a b _ _; unfold add_Z6xZ3; omega
 
 end FugledeAtlas.Atlas
+
+end

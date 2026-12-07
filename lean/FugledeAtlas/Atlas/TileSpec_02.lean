@@ -1,8 +1,11 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Exhaustive Tile + Spectral Atlas Shard 02/08 (orders 2..18).
    Contains 876 tile theorems + 876 spectral theorems = 1752 atomic theorems. -/
 
-import FugledeAtlas.Atlas.GroupTables
+public import FugledeAtlas.Atlas.GroupTables
+
+@[expose] public section
 
 namespace FugledeAtlas.Atlas
 
@@ -1760,3 +1763,5 @@ theorem tile_Z4xZ4_1751 : IsTileSpec 16 add_Z4xZ4 [0, 5, 9, 14] [0, 1, 2, 3] := 
 theorem spec_Z4xZ4_1751 : checkSpectralBool 16 4 2 pair_Z4xZ4 [0, 5, 9, 14] [0, 2, 8, 10] = true := by decide
 
 end FugledeAtlas.Atlas
+
+end

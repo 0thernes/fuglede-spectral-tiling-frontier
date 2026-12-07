@@ -1,3 +1,4 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Theorem 1 (Sharp Minimal Functional Coven-Meyerowitz Counterexample at M = 144 = 2^4 * 3^2).
    Machine-checked constructive verification in zero-Mathlib Lean 4.35.0 (zero Classical.choice):
@@ -7,7 +8,9 @@
    - Exact strict (T1) on BOTH f (S_f = {4, 8, 9}, sum = 12 = 2*2*3) and g (S_g = {2, 3, 16}, sum = 12 = 2*3*2)
    - Strict (T2) violations: f_hat(36) = 12/5 > 0, f_hat(72) = 6/5 > 0, g_hat(6) = 6 > 0! -/
 
-import FugledeAtlas.Core.AbelianGroup
+public import FugledeAtlas.Core.AbelianGroup
+
+@[expose] public section
 
 namespace FugledeAtlas.FunctionalT2
 
@@ -156,3 +159,5 @@ theorem m144_both_violate_T2 :
     f144HatScaled 36 = 24 ∧ f144HatScaled 72 = 12 ∧ g144HatScaled 6 = 144 := by decide
 
 end FugledeAtlas.FunctionalT2
+
+end

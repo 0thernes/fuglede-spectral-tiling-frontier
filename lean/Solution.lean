@@ -1,12 +1,15 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Palomar Solution Module: discharges every contract in Challenge.lean using zero Mathlib,
    zero sorry, zero native_decide, and zero custom axioms
    (strictly within standard Lean axioms [propext, Classical.choice, Quot.sound]). -/
 
-import Challenge
-import FugledeAtlas.Theorems.StructuralTheorems
-import FugledeAtlas.NonVacuity
-import FugledeAtlas.AdversarialTests
+public import Challenge
+public import FugledeAtlas.Theorems.StructuralTheorems
+public import FugledeAtlas.NonVacuity
+public import FugledeAtlas.AdversarialTests
+
+@[expose] public section
 
 namespace FugledeSolution
 
@@ -48,3 +51,5 @@ theorem solution_farkas_Z6 : Stmt_FarkasZ6 :=
   SpectralNonTiles.z6_013_not_weak_tile
 
 end FugledeSolution
+
+end

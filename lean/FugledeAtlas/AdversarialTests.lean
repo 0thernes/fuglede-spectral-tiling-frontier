@@ -1,11 +1,14 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Adversarial & Negative-Control Tests: proves our predicates genuinely reject
    non-tiles, non-spectra, periodic sets, bad weak-tiling weights, and mutant witnesses. -/
 
-import FugledeAtlas.Core.AbelianGroup
-import FugledeAtlas.Theorems.StructuralTheorems
-import FugledeAtlas.Witnesses.SpectralNonTiles
-import FugledeAtlas.Witnesses.HajosNonPeriodic
+public import FugledeAtlas.Core.AbelianGroup
+public import FugledeAtlas.Theorems.StructuralTheorems
+public import FugledeAtlas.Witnesses.SpectralNonTiles
+public import FugledeAtlas.Witnesses.HajosNonPeriodic
+
+@[expose] public section
 
 namespace FugledeAtlas.AdversarialTests
 
@@ -39,3 +42,5 @@ theorem adv_reject_incomplete_Z72 :
   decide
 
 end FugledeAtlas.AdversarialTests
+
+end

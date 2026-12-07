@@ -1,13 +1,18 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Axiom Audit Gate: prints exact axiom dependencies for all 40 headline, structural,
    witness, non-vacuity, adversarial, and Palomar contract theorems.
    All theorems must stay strictly within standard Lean axioms [propext, Classical.choice, Quot.sound]
    with ZERO custom axioms, ZERO sorry, and ZERO native_decide. -/
 
-import Solution
-import FugledeAtlas.Atlas.Summary
 
 -- Universal structural theorems
+
+public import Solution
+public import FugledeAtlas.Atlas.Summary
+
+@[expose] public section
+
 #print axioms FugledeAtlas.tile_card_mul
 #print axioms FugledeAtlas.tile_card_dvd
 #print axioms FugledeAtlas.non_dvd_no_tile
@@ -56,3 +61,5 @@ import FugledeAtlas.Atlas.Summary
 #print axioms FugledeSolution.solution_bh76_unitary
 #print axioms FugledeSolution.solution_hajos_minimal
 #print axioms FugledeSolution.solution_farkas_Z6
+
+end

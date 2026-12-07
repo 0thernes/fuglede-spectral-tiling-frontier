@@ -1,9 +1,12 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Pure structurally recursive Cayley clique obstruction checker (zero WellFounded.fix)
    for kernel-decidable refutation of spectrality on non-tiling subsets whose zero-set
    meets the cardinality bound |Z(1_A)| >= |A| - 1 yet satisfies omega(Cay(G, Z)) < |A| - 1. -/
 
-import FugledeAtlas.Atlas.GroupTables
+public import FugledeAtlas.Atlas.GroupTables
+
+@[expose] public section
 
 namespace FugledeAtlas.Atlas
 
@@ -24,3 +27,5 @@ def verifyNoCliqueStruct (N m phi_m : Nat) (sub pair : Nat → Nat → Nat) (A :
   !(hasCliqueStruct sub Z (A.length - 1) Z)
 
 end FugledeAtlas.Atlas
+
+end

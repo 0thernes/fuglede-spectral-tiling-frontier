@@ -1,8 +1,11 @@
+module
 /- SPDX-License-Identifier: Apache-2.0
    Exhaustive Non-Tile / Non-Spectral Refutation Shard 03/04 (all 16 abelian groups, order 2..12).
    Contains 1562 individually kernel-verified refutation theorems. -/
 
-import FugledeAtlas.Atlas.CliqueCheck
+public import FugledeAtlas.Atlas.CliqueCheck
+
+@[expose] public section
 
 namespace FugledeAtlas.Atlas
 
@@ -1570,3 +1573,5 @@ theorem nonspec_clq_Z6xZ2_4684 : verifyNoCliqueStruct 12 6 2 sub_Z6xZ2 pair_Z6xZ
 theorem nonspec_zset_Z6xZ2_4685 : verifyZeroSetSmall 12 6 2 pair_Z6xZ2 [0, 2, 8, 9] = true := by decide
 
 end FugledeAtlas.Atlas
+
+end
