@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
+# Modified to cross-check the M=144 masks in the real cyclotomic rings.
 """Comprehensive verification, differential, property-based, negative,
 regression, and mutation test suite for fuglede-spectral-tiling-frontier
 (Build Standard v1.2.0 items B05-B15, B16, B20, B26-B32).
@@ -141,6 +142,120 @@ def test_claim1_functional_t2_m144_exact_rational():
     assert f_hat[36] == Fraction(12, 5)
     assert f_hat[72] == Fraction(6, 5)
     assert g_hat[6] == Fraction(6, 1)
+
+
+def _m144_trace_spectrum(mask: list[int]) -> dict[int, int]:
+    """Reduce twice the integer mask at all orders dividing 144, without Ramanujan sums."""
+    # Cyclic reciprocity gives 2 P(z) = P(z) + P(1/z) at z^144 = 1.
+    # In t = z + 1/z, C_j = z^j + z^(-j) satisfies C_(j+1) = t C_j - C_(j-1).
+    if len(mask) != 144 or mask[1:] != mask[:0:-1]:
+        raise ValueError("Expected a reciprocal mask on Z/144")
+    traces = [[2], [0, 1]]  # coefficients in ascending powers of t
+    for _ in range(2, 144):
+        row = [0] + traces[-1]
+        for i, c in enumerate(traces[-2]):
+            row[i] -= c
+        traces.append(row)
+    trace = [0] * 144
+    for a, row in zip(mask, traces):
+        for i, c in enumerate(row):
+            trace[i] += a * c
+
+    spectrum = {}
+    for d in range(1, 145):
+        if 144 % d:
+            continue
+        if d <= 2:
+            modulus = [-2 if d == 1 else 2, 1]
+        else:
+            # A primitive d-th root raised to d/r has order r = 3, 4 or 6.
+            # Its trace is -1, 0 or 1. Thus z^(d/r) times this modulus is Phi_d(z).
+            r = 6 if d % 6 == 0 else 3 if d % 3 == 0 else 4
+            modulus = traces[d // r].copy()
+            modulus[0] -= {3: -1, 4: 0, 6: 1}[r]
+        rem = trace.copy()
+        for shift in range(len(rem) - len(modulus), -1, -1):
+            lead = rem[shift + len(modulus) - 1]
+            for i, c in enumerate(modulus):
+                rem[shift + i] -= lead * c
+        if any(rem[1:]) or rem[0] % 2:
+            raise ValueError(f"Non-integral mask value at order {d}")
+        spectrum[d] = rem[0] // 2
+    return spectrum
+
+
+def _check_m144_factor(ft: dict, name: str, scale: int) -> dict[int, int]:
+    divs = ft["divisors_144"]
+    nums = ft[f"{name}_orbit_num_den{scale}"]
+    if divs != [d for d in range(1, 145) if 144 % d == 0] or len(nums) != len(divs):
+        raise ValueError("Incomplete orbit table")
+    if any(type(a) is not int or not 0 <= a <= scale for a in nums) or nums[-1] != scale:
+        raise ValueError(f"Invalid {name} orbit numerator")
+    orbit = dict(zip(divs, nums))
+    spectrum = _m144_trace_spectrum([orbit[math.gcd(x, 144)] for x in range(144)])
+    for d, value in spectrum.items():
+        expected = sum(a * _ramanujan(144 // e, 144 // d) for e, a in orbit.items())
+        if value != expected or value < 0:
+            raise ValueError(f"Invalid {name} spectrum at order {d}")
+
+    bases = {2: 2, 3: 3, 4: 2, 8: 2, 9: 3, 16: 2}
+    zeros = [q for q in bases if spectrum[q] == 0]
+    mass = math.prod(bases[q] for q in zeros)
+    if zeros != ft[f"S{name}"] or mass != ft[f"sum_{name}"] or spectrum[1] != scale * mass:
+        raise ValueError(f"Inconsistent {name} prime-power zeros or mass")
+
+    # Identify the character that separates the same cosets as each coprime pair.
+    # The least positive frequency with that kernel is 144/d, whereas the atlas
+    # labels each nonzero (T2) value by the order d. Include the zero at 16 * 3.
+    kernels = {k: {x for x in range(144) if k * x % 144 == 0} for k in range(1, 145)}
+    violations = {}
+    for q in zeros:
+        for r in zeros:
+            if q < r and bases[q] != bases[r]:
+                joint = kernels[144 // q] & kernels[144 // r]
+                k = min(j for j in kernels if kernels[j] == joint)
+                d = 144 // k
+                if d != q * r:
+                    raise ValueError(f"Unexpected joint kernel for orders {q}, {r}")
+                if spectrum[d]:
+                    violations[f"{name}_hat_{d}"] = str(Fraction(spectrum[d], scale))
+    reported = {key: v for key, v in ft.items() if key.startswith(f"{name}_hat_")}
+    if violations != reported:
+        raise ValueError(f"Computed (T2) violations {violations}, found {reported}")
+    return spectrum
+
+
+@pytest.mark.parametrize("name,scale", [("f", 10), ("g", 24)])
+def test_m144_reciprocal_masks(name, scale):
+    atlas = json.loads((DATA / "frontier_atlas.json").read_text(encoding="utf-8"))
+    ft = atlas["functional_t2_threshold"]
+    _check_m144_factor(ft, name, scale)
+
+    # The quickstart reads the reported values directly from the atlas.
+    # Keep the masks fixed and corrupt each published claim in turn.
+    field = f"S{name}"
+    for i in range(len(ft[field])):
+        changed = ft[field].copy()
+        changed[i] += 1
+        with pytest.raises(ValueError, match="prime-power"):
+            _check_m144_factor({**ft, field: changed}, name, scale)
+    with pytest.raises(ValueError, match="mass"):
+        _check_m144_factor({**ft, f"sum_{name}": 11}, name, scale)
+    for key in ft:
+        if key.startswith(f"{name}_hat_"):
+            with pytest.raises(ValueError, match="violations"):
+                _check_m144_factor({**ft, key: "0"}, name, scale)
+
+
+def test_m144_reciprocity_alone_does_not_give_integral_values():
+    mask = [0] * 144
+    mask[1] = 1
+    with pytest.raises(ValueError, match="reciprocal"):
+        _m144_trace_spectrum(mask)
+    mask[-1] = 1
+    # z + 1/z at a primitive eighth root has square 2.
+    with pytest.raises(ValueError, match="order 8$"):
+        _m144_trace_spectrum(mask)
 
 
 def test_claim2_butson_spectral_non_tiles_and_weak_tiling():
