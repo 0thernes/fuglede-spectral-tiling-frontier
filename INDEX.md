@@ -227,4 +227,4 @@ Auto-generated deterministic index of all tracked source, formal proof, dataset,
 
 | Path | Bytes | Lines |
 |---|---:|---:|
-| `tests/test_fuglede_frontier_suite.py` | 18,394 | 425 |
+| `tests/test_fuglede_frontier_suite.py` | 23,973 | 545 |
